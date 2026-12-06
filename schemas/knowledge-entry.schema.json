@@ -1,0 +1,234 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://vivook-qa-kb.local/schemas/knowledge-entry.schema.json",
+  "title": "Frontmatter de un documento de vivook-qa-kb",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "category",
+    "projects",
+    "tags",
+    "sources",
+    "documented_at",
+    "verified_at",
+    "confidence",
+    "status",
+    "sensitivity"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(qa|plat|proj|dom|epic|strat|data|skill|inbox|meta)-[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "category": {
+      "enum": [
+        "qa-rule",
+        "platform",
+        "project",
+        "domain",
+        "epic",
+        "test-strategy",
+        "qa-data",
+        "skill",
+        "inbox",
+        "meta"
+      ]
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "web-angular",
+          "legacy-php-mithril",
+          "backend-node",
+          "backend-nest",
+          "mobile",
+          "aria",
+          "monato",
+          "crm",
+          "marketing-seo"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "reference"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "memory",
+              "skill",
+              "repo-doc",
+              "qa-review",
+              "jira",
+              "code",
+              "pr",
+              "pdf",
+              "test-evidence",
+              "decision"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 2
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "documented_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "confidence": {
+      "enum": [
+        "verified-code",
+        "verified-test",
+        "documented",
+        "historical",
+        "inferred",
+        "pending-validation"
+      ]
+    },
+    "status": {
+      "enum": [
+        "current",
+        "historical",
+        "requires-validation",
+        "conflict",
+        "deprecated"
+      ]
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "internal",
+        "restricted"
+      ]
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Repos de código (nombre corto) que cubre un documento de 20-proyectos; lo usa resolve_context para mapear affectedRepositories."
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Palabras de la descripción de un ticket que deben seleccionar este documento (además de tags)."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "confidence": {
+            "const": "verified-code"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verified_at": {
+            "type": "string"
+          },
+          "sources": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "code",
+                    "pr"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "confidence": {
+            "const": "verified-test"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verified_at": {
+            "type": "string"
+          },
+          "sources": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "test-evidence",
+                    "qa-review"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

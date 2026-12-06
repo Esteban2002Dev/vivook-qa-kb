@@ -1,0 +1,22 @@
+# Datos operativos restringidos y personales: solo en esta PC (ver restricted/README.md en docs/portability.md)
+restricted/*
+!restricted/README.md
+
+# Rutas locales de las fuentes originales y manifiestos con rutas personales
+sources.local.json
+source-manifest.json
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*recovery-codes*
+
+# Artefactos
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+{
+  "name": "vivook-qa-local",
+  "owner": { "name": "QA Vivook" },
+  "plugins": [
+    {
+      "name": "vivook-qa-kb",
+      "source": "./",
+      "description": "Base de conocimiento de Vivook y skills de QA portables."
+    }
+  ]
+}

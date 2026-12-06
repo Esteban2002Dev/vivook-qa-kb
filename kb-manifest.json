@@ -1,0 +1,5835 @@
+{
+ "format_version": "1.0.0",
+ "schema": "schemas/knowledge-entry.schema.json",
+ "layers": [
+  {
+   "path": "00-reglas-qa",
+   "category": "qa-rule",
+   "description": "Reglas de QA transversales: alcance, veredictos, legacy, seguridad, evidencias"
+  },
+  {
+   "path": "10-plataforma",
+   "category": "platform",
+   "description": "Arquitectura, ambientes, servicios, roles y glosario de Vivook"
+  },
+  {
+   "path": "20-proyectos",
+   "category": "project",
+   "description": "Conocimiento técnico por aplicación o repositorio"
+  },
+  {
+   "path": "30-dominios",
+   "category": "domain",
+   "description": "Reglas de negocio transversales por dominio funcional"
+  },
+  {
+   "path": "40-epicas",
+   "category": "epic",
+   "description": "Contexto histórico de iniciativas y registro de tickets revisados"
+  },
+  {
+   "path": "50-estrategias-prueba",
+   "category": "test-strategy",
+   "description": "Procedimientos por tipo de ejecución (API, Playwright, móvil, código, manual)"
+  },
+  {
+   "path": "60-datos-qa",
+   "category": "qa-data",
+   "description": "Entornos y datos de prueba autorizados para documentación"
+  },
+  {
+   "path": "skills",
+   "category": "skill",
+   "description": "Skills portables que consultan las capas"
+  },
+  {
+   "path": "inbox",
+   "category": "inbox",
+   "description": "Conocimiento pendiente de validación humana (no canónico)"
+  },
+  {
+   "path": "docs",
+   "category": "meta",
+   "description": "Arquitectura de la base, contribución, portabilidad, migración"
+  }
+ ],
+ "document_count": 89,
+ "documents": [
+  {
+   "path": "00-reglas-qa/criterios-y-veredictos.md",
+   "id": "qa-criterios-y-veredictos",
+   "title": "Criterios de aceptación, alcance y veredictos de QA",
+   "category": "qa-rule",
+   "tags": [
+    "veredicto",
+    "alcance",
+    "observaciones",
+    "prioridad",
+    "tipo-de-ticket",
+    "revision-humana",
+    "correos"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "qa-principios",
+    "qa-regresion-y-legacy",
+    "qa-evidencias-y-reportes",
+    "qa-flujo-de-qa"
+   ],
+   "source_refs": [
+    "qa-review-text/mejoras-auto-qa-AGSVK-5190.md",
+    "mem-qa-review/alcance-qa-solo-lo-reportado.md",
+    "mem-qa-review/alcance-acordado-por-dev.md",
+    "mem-qa-review/pendiente-de-confirmar-no-es-acuerdo.md",
+    "mem-qa-review/ticket-sin-descripcion-menos-estricto.md",
+    "mem-qa-review/falta-test-automatizado-no-bloquea.md",
+    "mem-qa-review/bug-backend-fuera-de-ticket-front.md",
+    "mem-qa-review/correo-formato-mejorable-rechaza.md",
+    "mem-qa-review/correos-celular-tabla-sin-scroll.md",
+    "mem-qa-review/rotacion-secretos-pendiente-no-rechaza.md",
+    "mem-qa-review/error-solo-si-esta-en-produccion.md",
+    "mem-qa-review/revision-humana-si-hay-front.md",
+    "mem-qa-review/adjuntar-evidencia-jira-chrome.md",
+    "mem-qa-review/qa-sin-correos-ni-notificaciones.md",
+    "skill-plan-de-pruebas-vivook/referencia/reglas-qa.md",
+    "skill-plan-de-pruebas-vivook/referencia/plantilla-plan.md"
+   ],
+   "sha256": "c0a8cc8b18032ac5055de02301a98a299dcf6c6fe166ccb5b929b5bcc1d70b91"
+  },
+  {
+   "path": "00-reglas-qa/evidencias-y-reportes.md",
+   "id": "qa-evidencias-y-reportes",
+   "title": "Evidencias, comentarios en Jira y reportes de QA",
+   "category": "qa-rule",
+   "tags": [
+    "evidencia",
+    "jira",
+    "comentarios",
+    "adjuntos",
+    "reportes",
+    "tablas"
+   ],
+   "confidence": "documented",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "qa-criterios-y-veredictos",
+    "qa-flujo-de-qa",
+    "qa-preferencias-del-operador"
+   ],
+   "source_refs": [
+    "mem-qa-review/comentarios-jira-con-tablas.md",
+    "mem-qa-review/comentarios-jira-sin-marca-claude.md",
+    "mem-qa-review/adjuntar-evidencia-jira-chrome.md",
+    "mem-qa-review/alcance-qa-solo-lo-reportado.md",
+    "mem-qa-review/alcance-acordado-por-dev.md",
+    "mem-qa-review/replicar-bug-natural-no-forzado.md",
+    "mem-qa-review/correo-formato-mejorable-rechaza.md",
+    "mem-qa-review/rotacion-secretos-pendiente-no-rechaza.md",
+    "mem-qa-review-claude/qa-workspace-folder.md",
+    "skill-plan-de-pruebas-vivook/referencia/reglas-qa.md",
+    "skill-test-plan/template.md",
+    "repo-vivook-qa-docs/docs/practicas-de-trabajo.md"
+   ],
+   "sha256": "5110146a281e6552f68a60bcaea6b5530d242e417dc748958f5a3e8d671ec091"
+  },
+  {
+   "path": "00-reglas-qa/flujo-de-qa.md",
+   "id": "qa-flujo-de-qa",
+   "title": "Flujo de QA de un ticket (de link de Jira a veredicto)",
+   "category": "qa-rule",
+   "tags": [
+    "flujo",
+    "jira",
+    "plan-de-pruebas",
+    "ramas",
+    "ambientes",
+    "estados-jira"
+   ],
+   "confidence": "documented",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-01",
+   "related": [
+    "qa-principios",
+    "qa-criterios-y-veredictos",
+    "qa-evidencias-y-reportes",
+    "qa-preferencias-del-operador"
+   ],
+   "source_refs": [
+    "mem-qa-review/flujo-link-ticket-jira.md",
+    "mem-qa-review/flujo-test-antes-de-master.md",
+    "mem-qa-review/probar-en-ambiente-real-si-menos-15-min.md",
+    "mem-qa-review/revision-humana-si-hay-front.md",
+    "mem-qa-review-claude/qa-workspace-folder.md",
+    "skill-plan-de-pruebas-vivook/referencia/plantilla-plan.md",
+    "skill-plan-de-pruebas-vivook/referencia/reglas-qa.md",
+    "skill-test-plan/SKILL.md",
+    "repo-vivook-qa-docs/docs/practicas-de-trabajo.md"
+   ],
+   "sha256": "517eb580c22ea8a512a17bbdc2a812bc27f031d20e5727dbccc46bbd3972f48d"
+  },
+  {
+   "path": "00-reglas-qa/preferencias-del-operador.md",
+   "id": "qa-preferencias-del-operador",
+   "title": "Preferencias del operador para agentes",
+   "category": "qa-rule",
+   "tags": [
+    "preferencias",
+    "operador",
+    "agentes",
+    "idioma",
+    "soporte",
+    "notificaciones"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "qa-flujo-de-qa",
+    "qa-seguridad-y-restricciones",
+    "qa-evidencias-y-reportes"
+   ],
+   "source_refs": [
+    "mem-nest-api/feedback_language_spanish.md",
+    "mem-qa-review/titulo-chat-qa-con-titulo-ticket.md",
+    "mem-qa-review/no-reanudar-automatico-tras-limite.md",
+    "mem-qa-review/qa-avisos-solo-a-esteban.md",
+    "mem-qa-review/soporte-no-gracias-por-paciencia.md",
+    "mem-qa-review/comentarios-jira-sin-marca-claude.md",
+    "mem-qa-review/flujo-link-ticket-jira.md"
+   ],
+   "sha256": "017387592b2e7d96e01b4faa1f0c00ccae3b17c98b08c4b235be30d76ae399d1"
+  },
+  {
+   "path": "00-reglas-qa/principios.md",
+   "id": "qa-principios",
+   "title": "Principios de QA en Vivook",
+   "category": "qa-rule",
+   "tags": [
+    "principios",
+    "metodo",
+    "bug-vs-esperado",
+    "alcance",
+    "cobertura"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-01",
+   "related": [
+    "qa-criterios-y-veredictos",
+    "qa-regresion-y-legacy",
+    "qa-seguridad-y-restricciones",
+    "qa-flujo-de-qa",
+    "qa-evidencias-y-reportes"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/reglas-qa.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/docs/protocolos.md",
+    "repo-vivook-qa-docs/docs/por-que-existe.md",
+    "repo-vivook-qa-docs/docs/practicas-de-trabajo.md",
+    "mem-qa-review/replicar-bug-natural-no-forzado.md",
+    "mem-qa-review/excel-csv-validar-formato.md",
+    "mem-qa-review/revision-humana-si-hay-front.md"
+   ],
+   "sha256": "987e007e78294a9c5a21c75ab1bdafb42a5eff5b91353a4a359b04721a3d387e"
+  },
+  {
+   "path": "00-reglas-qa/regresion-y-legacy.md",
+   "id": "qa-regresion-y-legacy",
+   "title": "Regresión, paridad con legacy y migraciones",
+   "category": "qa-rule",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "backend-nest"
+   ],
+   "tags": [
+    "legacy",
+    "migracion",
+    "paridad",
+    "regresion",
+    "angular"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-01",
+   "related": [
+    "qa-principios",
+    "qa-criterios-y-veredictos"
+   ],
+   "source_refs": [
+    "mem-qa-review/migracion-paridad-legacy.md",
+    "mem-qa-review/migraciones-replican-legacy.md",
+    "mem-qa-review/angular-es-la-referencia-actual.md",
+    "mem-qa-review/error-solo-si-esta-en-produccion.md",
+    "skill-plan-de-pruebas-vivook/referencia/reglas-qa.md",
+    "skill-test-plan/SKILL.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/docs/por-que-existe.md"
+   ],
+   "sha256": "65210151841f55cc24188a0f4771564a65238f794fdbfc9824dc1a46601c455c"
+  },
+  {
+   "path": "00-reglas-qa/seguridad-y-restricciones.md",
+   "id": "qa-seguridad-y-restricciones",
+   "title": "Seguridad de datos y operaciones restringidas durante QA",
+   "category": "qa-rule",
+   "tags": [
+    "seguridad",
+    "produccion",
+    "operaciones-prohibidas",
+    "datos-de-prueba",
+    "notificaciones",
+    "secretos"
+   ],
+   "confidence": "documented",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "qa-principios",
+    "qa-flujo-de-qa",
+    "qa-preferencias-del-operador",
+    "qa-criterios-y-veredictos"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/reglas-qa.md",
+    "mem-qa-review/cfdi-test-sin-sandbox.md",
+    "mem-qa-review/monato-sin-acciones-destructivas.md",
+    "mem-qa-review/panel-staff-canal-whatsapp.md",
+    "mem-qa-review/no-usar-daniel-maximiliano-ramirez.md",
+    "mem-qa-review/qa-sin-correos-ni-notificaciones.md",
+    "mem-qa-review/qa-avisos-solo-a-esteban.md",
+    "mem-qa-review/rotacion-secretos-pendiente-no-rechaza.md",
+    "mem-qa-review/probar-en-ambiente-real-si-menos-15-min.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/docs/practicas-de-trabajo.md",
+    "repo-vivook-qa-docs/docs/protocolos.md",
+    "repo-vivook-qa-docs/PLAYBOOK.md"
+   ],
+   "sha256": "292d0f92b4ae30dee0d38f6220b368debe8ea28ccdc23eff19ee4a4c19ead2cb"
+  },
+  {
+   "path": "10-plataforma/ambientes.md",
+   "id": "plat-ambientes",
+   "title": "Ambientes de Vivook y a qué backend apunta cada superficie",
+   "category": "platform",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "backend-nest",
+    "mobile",
+    "crm",
+    "aria"
+   ],
+   "tags": [
+    "ambientes",
+    "test",
+    "produccion",
+    "backends",
+    "base-de-datos",
+    "riesgos"
+   ],
+   "confidence": "historical",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-02",
+   "related": [
+    "plat-arquitectura-general",
+    "plat-servicios-e-integraciones",
+    "data-entornos-autorizados",
+    "data-fixtures-publicables"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "mem-qa-review/node-sin-ambiente-test.md",
+    "mem-qa-review/php-legacy-sin-ambiente-test.md",
+    "mem-qa-review/crm-sin-ambiente-test.md",
+    "mem-qa-review/cfdi-test-sin-sandbox.md",
+    "mem-qa-review/app-release-apunta-a-nest-prod.md",
+    "mem-qa-review/flujo-test-antes-de-master.md",
+    "mem-qa-review/pestanas-comparten-sesion-test.md",
+    "mem-qa-review/tokens-nest-firmados-api-test.md"
+   ],
+   "sha256": "0946b4a18c958c213ad63f11b70c0c4c38755591322aed3237c5920aa1ec411a"
+  },
+  {
+   "path": "10-plataforma/arquitectura-general.md",
+   "id": "plat-arquitectura-general",
+   "title": "Arquitectura general de Vivook (superficies, backends, repos y mapa de módulos)",
+   "category": "platform",
+   "tags": [
+    "arquitectura",
+    "superficies",
+    "backends",
+    "repos",
+    "mapa-de-modulos",
+    "migracion",
+    "legacy"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-12",
+   "related": [
+    "plat-ambientes",
+    "plat-servicios-e-integraciones",
+    "plat-roles-y-permisos",
+    "plat-glosario"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/docs/plataforma.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "mem-qa-review/angular-es-la-referencia-actual.md",
+    "mem-qa-review-claude/vivook-work-context.md",
+    "qa-review-text/Ingenieria de requerimientos/php-tree.txt",
+    "qa-review-text/Ingenieria de requerimientos/preguntas-abiertas.md"
+   ],
+   "sha256": "3c8297e8cc188da1c17e9471c549edc0ad9be8a1412c683061b91d790d18f3a9"
+  },
+  {
+   "path": "10-plataforma/glosario.md",
+   "id": "plat-glosario",
+   "title": "Glosario de Vivook para QA",
+   "category": "platform",
+   "tags": [
+    "glosario",
+    "terminos",
+    "condo-status",
+    "facelift"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-26",
+   "related": [
+    "plat-arquitectura-general",
+    "plat-ambientes",
+    "plat-roles-y-permisos"
+   ],
+   "source_refs": [
+    "mem-qa-review/condo-status-letras.md",
+    "mem-qa-review/paginas-facelift-en-notion.md",
+    "mem-qa-review/flujo-test-antes-de-master.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/KRONOS.md",
+    "repo-vivook-qa-docs/docs/vivook-comunicacion.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "qa-review-text/Ingenieria de requerimientos/brief-ingenieria-requerimientos.md",
+    "qa-review-text/qa-AGSVK-5341-ids.md"
+   ],
+   "sha256": "2d2e5703a39cf05942d2fb2fb1d95fdd9264b9d9977eec917fa52bf887ff2fcc"
+  },
+  {
+   "path": "10-plataforma/roles-y-permisos.md",
+   "id": "plat-roles-y-permisos",
+   "title": "Roles, permisos y sesión en Vivook",
+   "category": "platform",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-nest",
+    "backend-node",
+    "mobile"
+   ],
+   "tags": [
+    "roles",
+    "permisos",
+    "sesion",
+    "jwt",
+    "login",
+    "condo-status",
+    "seguridad"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-02",
+   "related": [
+    "plat-glosario",
+    "plat-arquitectura-general",
+    "data-fixtures-publicables"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/docs/plataforma.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "mem-qa-review/condo-status-letras.md",
+    "mem-qa-review/tokens-nest-firmados-api-test.md",
+    "mem-qa-review/residencial-toluca-condo-en-prueba.md",
+    "mem-qa-review/condo-oaxaca-city-test.md",
+    "qa-review-text/Ingenieria de requerimientos/brief-ingenieria-requerimientos.md",
+    "qa-review-text/Ingenieria de requerimientos/preguntas-abiertas.md"
+   ],
+   "sha256": "abce9235892589210315d350c59d530de6f04fe346b043adb378167baabd8f0c"
+  },
+  {
+   "path": "10-plataforma/servicios-e-integraciones.md",
+   "id": "plat-servicios-e-integraciones",
+   "title": "Servicios, APIs e integraciones externas de Vivook",
+   "category": "platform",
+   "projects": [
+    "web-angular",
+    "backend-node",
+    "backend-nest",
+    "legacy-php-mithril",
+    "mobile"
+   ],
+   "tags": [
+    "apis",
+    "endpoints",
+    "integraciones",
+    "cfdi",
+    "stripe",
+    "stp",
+    "syscom",
+    "posthog",
+    "notion",
+    "jira",
+    "s3",
+    "swagger"
+   ],
+   "confidence": "historical",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-01",
+   "related": [
+    "plat-arquitectura-general",
+    "plat-ambientes",
+    "plat-roles-y-permisos"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/docs/vivook-endpoints.md",
+    "repo-vivook-qa-docs/docs/vivook-login.md",
+    "repo-vivook-qa-docs/docs/vivook-comunicacion.md",
+    "repo-vivook-qa-docs/docs/vivook-tickets.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/KRONOS.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "mem-qa-review/syscom-chapultepec-edge.md",
+    "mem-qa-review/cfdi-test-sin-sandbox.md",
+    "mem-qa-review/condos-prueba-admins-externos.md",
+    "mem-qa-review/correo-qa-alias-y-gmail.md",
+    "mem-qa-review/paginas-facelift-en-notion.md",
+    "mem-qa-review/ingenieria-requerimientos-vivook.md",
+    "qa-review-text/Ingenieria de requerimientos/brief-ingenieria-requerimientos.md",
+    "qa-review-text/Ingenieria de requerimientos/preguntas-abiertas.md"
+   ],
+   "sha256": "6271de7e425f3ef39a714b699e0341ca29bbd3e3941f01c153e009fae1d5bdcf"
+  },
+  {
+   "path": "20-proyectos/aria/README.md",
+   "id": "proj-aria",
+   "title": "Aria - asistente y canal de WhatsApp (vivook-agents, vivook-whatsapp)",
+   "category": "project",
+   "projects": [
+    "aria"
+   ],
+   "repositories": [
+    "vivook-agents",
+    "vivook-whatsapp"
+   ],
+   "tags": [
+    "aria",
+    "whatsapp",
+    "mastra",
+    "evals",
+    "llm",
+    "panel-staff",
+    "produccion"
+   ],
+   "keywords": [
+    "aria",
+    "whatsapp",
+    "asistente",
+    "otp"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-02",
+   "related": [
+    "proj-backend-nest"
+   ],
+   "source_refs": [
+    "mem-qa-review/vivook-agents-local-evals.md",
+    "mem-qa-review/panel-staff-canal-whatsapp.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md"
+   ],
+   "sha256": "0d530c6f868890561d2f54b3d1817f385554b44c57f36f41c7402f7a8eab2945"
+  },
+  {
+   "path": "20-proyectos/backend-nest/README.md",
+   "id": "proj-backend-nest",
+   "title": "Backend Nest (vivook-nest-api)",
+   "category": "project",
+   "projects": [
+    "backend-nest"
+   ],
+   "repositories": [
+    "vivook-nest-api"
+   ],
+   "tags": [
+    "nest",
+    "api-test",
+    "api-nst",
+    "jwt",
+    "migracion",
+    "jest",
+    "e2e"
+   ],
+   "keywords": [
+    "nest",
+    "nestjs",
+    "api-test",
+    "api-nst",
+    "endpoint"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "proj-backend-nest-local",
+    "proj-backend-node",
+    "proj-web-angular",
+    "proj-mobile",
+    "proj-monato"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "skill-revisar-ticket/SKILL.md",
+    "skill-revisar-ticket/referencia/estado-por-ticket.md",
+    "mem-qa-review/tickets-nest-seguridad-5262.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "mem-qa-review/directorio-angular-ruta-y-7798.md",
+    "mem-qa-review/app-release-apunta-a-nest-prod.md",
+    "skill-test-plan/SKILL.md"
+   ],
+   "sha256": "56bec5fee6359712a1dbe8e523e1896cbc9722f3f052fc18d52b5ad0715e158a"
+  },
+  {
+   "path": "20-proyectos/backend-nest/local-sin-escribir.md",
+   "id": "proj-backend-nest-local",
+   "title": "Node y Nest en local sin escribir datos ni mandar correos",
+   "category": "project",
+   "projects": [
+    "backend-nest",
+    "backend-node",
+    "web-angular",
+    "legacy-php-mithril",
+    "mobile"
+   ],
+   "tags": [
+    "local",
+    "precarga",
+    "mailgun-falso",
+    "mariadb",
+    "sin-escrituras",
+    "e2e"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "proj-backend-nest",
+    "proj-backend-node",
+    "proj-monato"
+   ],
+   "source_refs": [
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/monato-epica-5283-qa.md"
+   ],
+   "sha256": "2349a9d725d64c1d5de62432875b80ea48c905e33fa49be7eb29e1506cd6eb72"
+  },
+  {
+   "path": "20-proyectos/backend-node/README.md",
+   "id": "proj-backend-node",
+   "title": "Backend Node legacy (vivook2020-node, api-vvk)",
+   "category": "project",
+   "projects": [
+    "backend-node"
+   ],
+   "repositories": [
+    "vivook2020-node"
+   ],
+   "tags": [
+    "node",
+    "express",
+    "api-vvk",
+    "legacy",
+    "sin-ambiente-test",
+    "paridad"
+   ],
+   "keywords": [
+    "node",
+    "api-vvk",
+    "legacy"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-01",
+   "related": [
+    "proj-backend-nest",
+    "proj-web-angular",
+    "proj-legacy-php-mithril",
+    "proj-backend-nest-local"
+   ],
+   "source_refs": [
+    "mem-qa-review/node-sin-ambiente-test.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/angular-local-contra-backends-test.md",
+    "mem-qa-review/directorio-angular-ruta-y-7798.md",
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "skill-test-plan/SKILL.md"
+   ],
+   "sha256": "c96795a5dc2f6bd50ab1e0a7e6d8a9bad0ad3c1141faf2234e0b4df31a1f6213"
+  },
+  {
+   "path": "20-proyectos/crm/README.md",
+   "id": "proj-crm",
+   "title": "CRM interno (crm3 - crm-nest/crm-angular - y CRM legacy PHP)",
+   "category": "project",
+   "projects": [
+    "crm"
+   ],
+   "repositories": [
+    "crm-nest",
+    "crm-angular"
+   ],
+   "tags": [
+    "crm",
+    "crm3",
+    "produccion",
+    "sin-ambiente-test",
+    "ftp",
+    "legacy"
+   ],
+   "keywords": [
+    "crm",
+    "crm3",
+    "oportunidad",
+    "ventas"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "proj-monato",
+    "proj-marketing-seo",
+    "proj-backend-nest"
+   ],
+   "source_refs": [
+    "mem-qa-review/crm-sin-ambiente-test.md",
+    "mem-qa-review/crm-legacy-php-ftp-sin-pr.md",
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "mem-qa-review/otp-whatsapp-verificacion-qa.md",
+    "skill-revisar-ticket/SKILL.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "mem-qa-review/tickets-nest-seguridad-5262.md"
+   ],
+   "sha256": "ff1c1b69c84a1592c23e5d32462937080b0d8acf4a59bd681f096e3b760f0ca9"
+  },
+  {
+   "path": "20-proyectos/legacy-php-mithril/README.md",
+   "id": "proj-legacy-php-mithril",
+   "title": "Legacy PHP y Mithril (vivook-php, vivook-mas)",
+   "category": "project",
+   "projects": [
+    "legacy-php-mithril"
+   ],
+   "repositories": [
+    "vivook-php",
+    "vivook-mas"
+   ],
+   "tags": [
+    "legacy",
+    "php",
+    "mithril",
+    "paridad",
+    "sin-ambiente-test"
+   ],
+   "keywords": [
+    "legacy",
+    "php",
+    "mithril",
+    "vvk-2020",
+    "accounting"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "proj-web-angular",
+    "proj-backend-node",
+    "proj-crm"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "mem-qa-review/php-legacy-sin-ambiente-test.md",
+    "mem-qa-review/node-sin-ambiente-test.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "mem-qa-review/seo-northstar-qa-herramientas.md",
+    "skill-test-plan/SKILL.md"
+   ],
+   "sha256": "616462285766d78e800810b5ab41e5cde2bd1f72224e2816795e558ae58d0733"
+  },
+  {
+   "path": "20-proyectos/marketing-seo/README.md",
+   "id": "proj-marketing-seo",
+   "title": "Sitio público, formularios de prospectos, tracking y SEO (vivook-web)",
+   "category": "project",
+   "projects": [
+    "marketing-seo",
+    "web-angular",
+    "crm",
+    "backend-node"
+   ],
+   "repositories": [
+    "vivook-web"
+   ],
+   "tags": [
+    "vivook-web",
+    "seo",
+    "tracking",
+    "ga4",
+    "pixel",
+    "google-ads",
+    "otp",
+    "formularios",
+    "demo"
+   ],
+   "keywords": [
+    "seo",
+    "sitio",
+    "landing",
+    "pixel",
+    "ga4",
+    "utm",
+    "demo",
+    "atribucion"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "epic-agsvk-5154-marketing-northstar",
+    "proj-crm",
+    "proj-web-angular"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "skill-qa-epica-atribucion-marketing/SKILL.md",
+    "skill-revisar-ticket/SKILL.md",
+    "skill-revisar-ticket/referencia/estado-por-ticket.md",
+    "mem-qa-review/seo-northstar-qa-herramientas.md",
+    "mem-qa-review/otp-whatsapp-verificacion-qa.md",
+    "mem-qa-review/vivook-landing-se-da-de-baja.md",
+    "mem-qa-review/posthog-captura-en-navegador.md"
+   ],
+   "sha256": "7839601937cced97b6384a9a0f94319a44485e848e29fc1537a950ceecf618a6"
+  },
+  {
+   "path": "20-proyectos/mobile/README.md",
+   "id": "proj-mobile",
+   "title": "App móvil Vivook (mobile-canvas, React Native)",
+   "category": "project",
+   "projects": [
+    "mobile"
+   ],
+   "repositories": [
+    "mobile-canvas",
+    "testrn79"
+   ],
+   "tags": [
+    "react-native",
+    "android",
+    "apk",
+    "emulador",
+    "api-nst",
+    "firebase-analytics"
+   ],
+   "keywords": [
+    "app",
+    "movil",
+    "android",
+    "ios",
+    "apk",
+    "guardia",
+    "vigilante",
+    "push"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "proj-mobile-emulador-y-builds",
+    "proj-backend-nest",
+    "proj-backend-node"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "mem-qa-review/app-release-apunta-a-nest-prod.md",
+    "mem-qa-review/mobile-canvas-rama-con-metro.md",
+    "mem-qa-review/app-beta-play-emulador.md",
+    "mem-qa-review/firebase-analytics-app-logcat.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "skill-test-plan/SKILL.md"
+   ],
+   "sha256": "690d91d20ae117446aaab86504ca5bb694e5d243d8f0102a4ef21e547c35d323"
+  },
+  {
+   "path": "20-proyectos/mobile/emulador-y-builds.md",
+   "id": "proj-mobile-emulador-y-builds",
+   "title": "App móvil - emuladores, builds debug, Metro y forzar backends",
+   "category": "project",
+   "projects": [
+    "mobile"
+   ],
+   "tags": [
+    "android",
+    "emulador",
+    "adb",
+    "metro",
+    "gradle",
+    "iptables",
+    "root",
+    "play-beta"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "proj-mobile"
+   ],
+   "source_refs": [
+    "mem-qa-review/mobile-canvas-rama-con-metro.md",
+    "mem-qa-review/app-release-apunta-a-nest-prod.md",
+    "mem-qa-review/app-beta-play-emulador.md",
+    "mem-qa-review/firebase-analytics-app-logcat.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/otp-whatsapp-verificacion-qa.md"
+   ],
+   "sha256": "60b99f48ba2c15ce504e6a7dec5c6bf361639e62386db885f5f16c76cb245b9b"
+  },
+  {
+   "path": "20-proyectos/monato/README.md",
+   "id": "proj-monato",
+   "title": "Monato (segundo riel SPEI) - parte técnica",
+   "category": "project",
+   "domain": "pagos",
+   "projects": [
+    "monato",
+    "backend-nest",
+    "crm",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "monato",
+    "spei",
+    "fincore",
+    "nest-monato",
+    "token-servicio",
+    "arnes-local",
+    "mariadb"
+   ],
+   "keywords": [
+    "monato",
+    "spei",
+    "clabe",
+    "stp"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "proj-backend-nest",
+    "proj-backend-nest-local",
+    "proj-crm"
+   ],
+   "source_refs": [
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md"
+   ],
+   "sha256": "25a43129851ce8b2e02be736f67e6d111026be6b2daf6e67bf7414d6551ef38d"
+  },
+  {
+   "path": "20-proyectos/web-angular/README.md",
+   "id": "proj-web-angular",
+   "title": "Webapp Angular (vivook-angular)",
+   "category": "project",
+   "projects": [
+    "web-angular"
+   ],
+   "repositories": [
+    "vivook-angular"
+   ],
+   "tags": [
+    "angular",
+    "webapp",
+    "test-vivook",
+    "proxy-local",
+    "sesion",
+    "rutas"
+   ],
+   "keywords": [
+    "angular",
+    "webapp",
+    "pantalla",
+    "test.vivook.com"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "proj-backend-nest",
+    "proj-backend-node",
+    "proj-legacy-php-mithril",
+    "proj-web-angular-herramientas-navegador"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "mem-qa-review/angular-local-contra-backends-test.md",
+    "mem-qa-review/directorio-angular-ruta-y-7798.md",
+    "mem-qa-review/node-sin-ambiente-test.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "mem-qa-review/seo-northstar-qa-herramientas.md",
+    "skill-test-plan/SKILL.md"
+   ],
+   "sha256": "686ff07a4c076d91c185d5a0f38246593aab5f56812187884498cacaac048bc0"
+  },
+  {
+   "path": "20-proyectos/web-angular/herramientas-en-navegador.md",
+   "id": "proj-web-angular-herramientas-navegador",
+   "title": "Técnicas de navegador para QA de la webapp Angular",
+   "category": "project",
+   "projects": [
+    "web-angular"
+   ],
+   "tags": [
+    "angular",
+    "navegador",
+    "posthog",
+    "responsive",
+    "descargas",
+    "xhr",
+    "excel"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "proj-web-angular"
+   ],
+   "source_refs": [
+    "mem-qa-review/posthog-captura-en-navegador.md",
+    "mem-qa-review/responsive-con-iframe-mismo-origen.md",
+    "mem-qa-review/angular-local-contra-backends-test.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md"
+   ],
+   "sha256": "92a82d4aa52905e576110ef87011d3f68e6bd100d4d44f4bcda3c5aeb67e85ca"
+  },
+  {
+   "path": "30-dominios/accesos/README.md",
+   "id": "dom-accesos",
+   "title": "Control de accesos, visitas y autorización del residente",
+   "category": "domain",
+   "domain": "accesos",
+   "projects": [
+    "mobile",
+    "backend-nest",
+    "backend-node",
+    "aria",
+    "web-angular"
+   ],
+   "tags": [
+    "accesos",
+    "visitas",
+    "vigilante",
+    "autorizacion",
+    "whatsapp",
+    "pases",
+    "notificaciones",
+    "paqueteria"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-accesos-nexpass",
+    "dom-residentes",
+    "dom-asistente-aria",
+    "epic-agsvk-5628-aria-accesos",
+    "epic-agsvk-5657-nexpass"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/dominio.md",
+    "mem-qa-review/aria-accesos-5628-qa.md",
+    "mem-qa-review/configuracion-visitas-sin-datos.md",
+    "qa-review-text/K3-AGSVK-5638-borrador.md",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md"
+   ],
+   "sha256": "4ab6260d1f7750989fbe048702c3863b28f9b0779e3207be555db6ad4197d5ed"
+  },
+  {
+   "path": "30-dominios/accesos/nexpass-syscom-hikvision.md",
+   "id": "dom-accesos-nexpass",
+   "title": "Hardware de accesos (Syscom, Nexpass, Hikvision) y permisos por puerta",
+   "category": "domain",
+   "domain": "accesos",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "mobile"
+   ],
+   "tags": [
+    "nexpass",
+    "syscom",
+    "hikvision",
+    "gocheck",
+    "puertas",
+    "subsecciones",
+    "pases",
+    "rfid"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-27",
+   "related": [
+    "dom-accesos",
+    "epic-agsvk-5657-nexpass"
+   ],
+   "source_refs": [
+    "mem-qa-review/nexpass-epica-5657-qa.md",
+    "mem-qa-review/syscom-chapultepec-edge.md",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md"
+   ],
+   "sha256": "804899d644b8e6b777c8b991c6daf1f82c25c31dea38c05cb1b3ce4678a6ec7b"
+  },
+  {
+   "path": "30-dominios/asistente-aria/README.md",
+   "id": "dom-asistente-aria",
+   "title": "Aria, asistente de WhatsApp para residentes (identificación, conversación y evaluaciones)",
+   "category": "domain",
+   "domain": "asistente-aria",
+   "projects": [
+    "aria"
+   ],
+   "tags": [
+    "aria",
+    "whatsapp",
+    "llm",
+    "evals",
+    "identificacion",
+    "residentes"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-27",
+   "related": [
+    "dom-accesos",
+    "dom-residentes"
+   ],
+   "source_refs": [
+    "qa-review-pdf/Aria/Reporte QA ARIA (WhatsApp Residentes).pdf",
+    "mem-qa-review/vivook-agents-local-evals.md"
+   ],
+   "sha256": "b739e0cea00636f940da904fba645b21a01fe26cc7ffd138b6ccbb6f5e009556"
+  },
+  {
+   "path": "30-dominios/condominios-estatus/README.md",
+   "id": "dom-condominios-estatus",
+   "title": "Estatus del condominio (CondoStatus) y acceso al login",
+   "category": "domain",
+   "domain": "condominios-estatus",
+   "projects": [
+    "backend-nest",
+    "crm",
+    "web-angular",
+    "mobile"
+   ],
+   "tags": [
+    "condominio",
+    "suscripcion",
+    "login",
+    "crm",
+    "estatus"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-26",
+   "related": [
+    "dom-residentes"
+   ],
+   "source_refs": [
+    "mem-qa-review/condo-status-letras.md",
+    "mem-qa-review/tickets-nest-seguridad-5262.md"
+   ],
+   "sha256": "b9171edc8bf555c64ec00c1009abb98a664effe96b313d5120c06de05bd69293"
+  },
+  {
+   "path": "30-dominios/control-egresos/README.md",
+   "id": "dom-control-egresos",
+   "title": "Control de Egresos (reglas, endpoints y comportamiento legacy vs Nest)",
+   "category": "domain",
+   "domain": "control-egresos",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node"
+   ],
+   "tags": [
+    "egresos",
+    "contabilidad",
+    "migracion",
+    "permisos",
+    "fecha-de-cierre",
+    "proveedores"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "dom-cuentas-por-pagar",
+    "dom-control-egresos-impresos",
+    "dom-control-egresos-importacion",
+    "dom-control-ingresos",
+    "epic-agsvk-4458-control-egresos"
+   ],
+   "source_refs": [
+    "mem-qa-review/control-egresos-nest-qa.md",
+    "qa-review-text/conocimiento-control-egresos-nest.md",
+    "qa-review-text/tecnico-AGSVK-5489-vs-legacy-20261112.md",
+    "skill-plan-de-pruebas-vivook/referencia/dominio.md"
+   ],
+   "sha256": "63d5ba309b63ae0e4d2a760ac067e4e6d675e9adc882c7f585fd61464d576e3a"
+  },
+  {
+   "path": "30-dominios/control-egresos/importacion-csv.md",
+   "id": "dom-control-egresos-importacion",
+   "title": "Importación por CSV (egresos, CxP y pagos)",
+   "category": "domain",
+   "domain": "control-egresos",
+   "projects": [
+    "backend-nest",
+    "web-angular"
+   ],
+   "tags": [
+    "importacion",
+    "csv",
+    "codificacion",
+    "egresos",
+    "cxp",
+    "pagos"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-control-egresos",
+    "dom-cuentas-por-pagar",
+    "dom-pagos",
+    "epic-agsvk-4493-importaciones"
+   ],
+   "source_refs": [
+    "mem-qa-review/control-egresos-nest-qa.md",
+    "mem-qa-review/captura-pagos-4494-qa.md"
+   ],
+   "sha256": "b8fc8668a2ed44dc38b27eba3d731cb0e2138ed97ca8c5bf830107a961411810"
+  },
+  {
+   "path": "30-dominios/control-egresos/impresos-y-exportables.md",
+   "id": "dom-control-egresos-impresos",
+   "title": "Cheques, pólizas y Excel de egresos y CxP",
+   "category": "domain",
+   "domain": "control-egresos",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "egresos",
+    "cxp",
+    "cheques",
+    "poliza",
+    "excel",
+    "pdf",
+    "exportables"
+   ],
+   "confidence": "historical",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-30",
+   "related": [
+    "dom-control-egresos",
+    "dom-cuentas-por-pagar"
+   ],
+   "source_refs": [
+    "mem-qa-review/control-egresos-nest-qa.md",
+    "qa-review-text/conocimiento-control-egresos-nest.md",
+    "qa-review-pdf/poliza-cxp/poliza-nest.pdf"
+   ],
+   "sha256": "4ea8f259785cd0577ebf1b33912f6d0b30ae53dcab04c4e9ab386eaa40842f9b"
+  },
+  {
+   "path": "30-dominios/control-ingresos/README.md",
+   "id": "dom-control-ingresos",
+   "title": "Control de Ingresos",
+   "category": "domain",
+   "domain": "control-ingresos",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node"
+   ],
+   "tags": [
+    "ingresos",
+    "permisos",
+    "terceros",
+    "anticipados",
+    "exportables",
+    "migracion"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-pagos",
+    "dom-control-egresos",
+    "dom-facturacion-cfdi"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/dominio.md",
+    "qa-review-pdf/Control de ingresos - Feedback detallado.pdf",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md",
+    "mem-qa-review/captura-pagos-4494-qa.md",
+    "mem-qa-review/control-egresos-nest-qa.md",
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "qa-review-text/conocimiento-control-egresos-nest.md"
+   ],
+   "sha256": "b9b934f115bdf20b38724e9b23265df0599dbf2fd10fe192729339fe8c82f892"
+  },
+  {
+   "path": "30-dominios/cuentas-por-pagar/README.md",
+   "id": "dom-cuentas-por-pagar",
+   "title": "Cuentas por pagar (CxP)",
+   "category": "domain",
+   "domain": "cuentas-por-pagar",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "cxp",
+    "egresos",
+    "pagos-a-proveedores",
+    "aprobacion",
+    "recurrentes",
+    "cron"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "dom-control-egresos",
+    "dom-control-egresos-impresos",
+    "dom-control-egresos-importacion",
+    "epic-agsvk-4458-control-egresos"
+   ],
+   "source_refs": [
+    "mem-qa-review/control-egresos-nest-qa.md",
+    "qa-review-text/conocimiento-control-egresos-nest.md"
+   ],
+   "sha256": "deabf03cf4de329dd64365a99ede8d37a7531c6bb0c72918577ed95fe284489c"
+  },
+  {
+   "path": "30-dominios/facturacion-cfdi/README.md",
+   "id": "dom-facturacion-cfdi",
+   "title": "Facturación electrónica (CFDI): timbrado, cancelación y riesgos",
+   "category": "domain",
+   "domain": "facturacion-cfdi",
+   "projects": [
+    "backend-nest",
+    "backend-node",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "cfdi",
+    "timbrado",
+    "cancelacion",
+    "sat",
+    "facturacion",
+    "riesgo-produccion"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-09",
+   "related": [
+    "dom-control-ingresos"
+   ],
+   "source_refs": [
+    "mem-qa-review/cfdi-test-sin-sandbox.md",
+    "mem-qa-review/cfdi-sin-xml-no-reproducible.md",
+    "skill-plan-de-pruebas-vivook/referencia/dominio.md"
+   ],
+   "sha256": "2a365ea6c850fe3e7aff65ef0c4239a45f266e24ffa2a817608aef1824e7a72e"
+  },
+  {
+   "path": "30-dominios/pagos/README.md",
+   "id": "dom-pagos",
+   "title": "Pagos, adeudos y aplicación de ingresos",
+   "category": "domain",
+   "domain": "pagos",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node"
+   ],
+   "tags": [
+    "pagos",
+    "adeudos",
+    "anticipados",
+    "terceros",
+    "pagos-masivos",
+    "saldo-a-favor",
+    "aviso-de-cobro",
+    "estado-de-cuenta"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-control-ingresos",
+    "dom-pagos-spei-stp-monato",
+    "dom-control-egresos-importacion",
+    "epic-agsvk-4494-captura-pagos",
+    "epic-agsvk-4491-pagos-masivos"
+   ],
+   "source_refs": [
+    "mem-qa-review/captura-pagos-4494-qa.md",
+    "mem-qa-review/pagos-masivos-4491-qa.md",
+    "mem-qa-review/aviso-cobro-volumen-5872.md",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md"
+   ],
+   "sha256": "431cdb78a3c25cbd489df507c73db7bc098fededbf83d2d161744e999ad972ed"
+  },
+  {
+   "path": "30-dominios/pagos/spei-stp-monato.md",
+   "id": "dom-pagos-spei-stp-monato",
+   "title": "Rieles SPEI (STP y Monato), CLABEs, retransferencias y CEP",
+   "category": "domain",
+   "domain": "pagos",
+   "projects": [
+    "backend-nest",
+    "monato",
+    "crm",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "monato",
+    "stp",
+    "spei",
+    "clabe",
+    "retransferencias",
+    "cep",
+    "alertas",
+    "webhooks"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-pagos",
+    "dom-control-ingresos",
+    "epic-agsvk-5283-monato"
+   ],
+   "source_refs": [
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "qa-review-text/AGSVK-5565-salida-local.txt"
+   ],
+   "sha256": "5e1f088afa1d4dd557de04e7d7e8bfe2a208217f68fe0c345ba54afa5a813de8"
+  },
+  {
+   "path": "30-dominios/panel-de-control/README.md",
+   "id": "dom-panel-de-control",
+   "title": "Panel del administrador, configuración del condominio y aislamiento por CondoId",
+   "category": "domain",
+   "domain": "panel-de-control",
+   "projects": [
+    "backend-nest",
+    "backend-node",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "panel-admin",
+    "seguridad",
+    "condoid",
+    "configuracion",
+    "reportes",
+    "guards"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "dom-tickets-incidencias",
+    "dom-control-ingresos",
+    "dom-pagos"
+   ],
+   "source_refs": [
+    "mem-qa-review/panel-de-control-5619.md",
+    "mem-qa-review/configurar-reportes-5830.md",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md"
+   ],
+   "sha256": "515378f49d7033f837bbf087f2af3629e57508bda3ac4f232bd7be732147eee6"
+  },
+  {
+   "path": "30-dominios/prospectos-registro/README.md",
+   "id": "dom-prospectos-registro",
+   "title": "Prospectos y registro (formularios del sitio y verificación por WhatsApp)",
+   "category": "domain",
+   "domain": "prospectos-registro",
+   "projects": [
+    "marketing-seo",
+    "web-angular",
+    "crm"
+   ],
+   "tags": [
+    "prospectos",
+    "leads",
+    "otp",
+    "whatsapp",
+    "recaptcha",
+    "registro",
+    "demo"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-02",
+   "related": [
+    "epic-agsvk-5531-verificacion-telefono"
+   ],
+   "source_refs": [
+    "mem-qa-review/otp-whatsapp-verificacion-qa.md"
+   ],
+   "sha256": "78cf43cbdc244ed2fbc9ccd612a01b8ff730a8b951bfc35757f6e27ea96c0fd3"
+  },
+  {
+   "path": "30-dominios/residentes/README.md",
+   "id": "dom-residentes",
+   "title": "Residentes, viviendas y directorio",
+   "category": "domain",
+   "domain": "residentes",
+   "projects": [
+    "web-angular",
+    "backend-nest",
+    "backend-node",
+    "legacy-php-mithril",
+    "mobile"
+   ],
+   "tags": [
+    "directorio",
+    "residentes",
+    "viviendas",
+    "usuarios",
+    "autorregistro",
+    "permisos",
+    "importacion"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-27",
+   "related": [
+    "dom-condominios-estatus",
+    "dom-accesos",
+    "dom-asistente-aria"
+   ],
+   "source_refs": [
+    "mem-qa-review/directorio-angular-ruta-y-7798.md",
+    "mem-qa-review/correo-duplicado-permitido.md",
+    "mem-qa-review/tickets-nest-seguridad-5262.md",
+    "qa-review-text/borrador-ticket-permisos-edicion-masiva-excel.md",
+    "qa-review-text/qa-AGSVK-5341-ids.md",
+    "skill-plan-de-pruebas-vivook/referencia/dominio.md",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md"
+   ],
+   "sha256": "dee9dd2bdc4efea6f5ca9b51a2fbdc671ec24ee6a480577cfe96c09ce04acd79"
+  },
+  {
+   "path": "30-dominios/supervisor-recorridos/README.md",
+   "id": "dom-supervisor-recorridos",
+   "title": "Recorridos del Supervisor",
+   "category": "domain",
+   "domain": "supervisor-recorridos",
+   "projects": [
+    "mobile",
+    "backend-nest",
+    "backend-node",
+    "web-angular"
+   ],
+   "tags": [
+    "recorridos",
+    "supervisor",
+    "fotos",
+    "app",
+    "tareas"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "dom-tickets-incidencias"
+   ],
+   "source_refs": [
+    "mem-qa-review/recorridos-supervisor-qa.md",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md"
+   ],
+   "sha256": "51add6a7653064c62f5893dcd9e218fd40b210570755df6c6b5e1981ea182a17"
+  },
+  {
+   "path": "30-dominios/tickets-incidencias/README.md",
+   "id": "dom-tickets-incidencias",
+   "title": "Tickets (tareas) al administrador y personal asignable",
+   "category": "domain",
+   "domain": "tickets-incidencias",
+   "projects": [
+    "backend-nest",
+    "backend-node",
+    "web-angular",
+    "legacy-php-mithril",
+    "mobile"
+   ],
+   "tags": [
+    "tickets",
+    "tareas",
+    "roles",
+    "seguridad",
+    "posthog",
+    "personal",
+    "kanban"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-supervisor-recorridos",
+    "dom-residentes",
+    "dom-panel-de-control"
+   ],
+   "source_refs": [
+    "mem-qa-review/tickets-nest-seguridad-5262.md",
+    "mem-qa-review/personal-tareas-5833.md",
+    "qa-review-text/AGSVK-5234-comentario-tickets.md",
+    "qa-review-pdf/Tickets al admin Feedback.pdf",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md"
+   ],
+   "sha256": "cf4104ae69cd9f51581e40ec33fbd1a056507db1a49f18aa78083c73ec7789d7"
+  },
+  {
+   "path": "40-epicas/agsvk-4458-control-egresos.md",
+   "id": "epic-agsvk-4458-control-egresos",
+   "title": "AGSVK-4458 · PHP/Nest/Angular Control de Egresos (incluye CxP)",
+   "category": "epic",
+   "domain": "control-egresos",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "egresos",
+    "cxp",
+    "migracion",
+    "nest",
+    "angular"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "dom-control-egresos",
+    "dom-cuentas-por-pagar",
+    "dom-control-egresos-impresos",
+    "dom-control-egresos-importacion",
+    "epic-agsvk-4493-importaciones"
+   ],
+   "source_refs": [
+    "mem-qa-review/control-egresos-nest-qa.md",
+    "qa-review-text/conocimiento-control-egresos-nest.md",
+    "qa-review-text/tecnico-AGSVK-5489-vs-legacy-20261112.md"
+   ],
+   "sha256": "f356c7b885287026b0a20068a1b45bb2d512f115af780b357f2f4648044d46e4"
+  },
+  {
+   "path": "40-epicas/agsvk-4485-directorio.md",
+   "id": "epic-agsvk-4485-directorio",
+   "title": "AGSVK-4485 · Directorio de residentes (Angular/Nest)",
+   "category": "epic",
+   "domain": "residentes",
+   "projects": [
+    "web-angular",
+    "backend-nest",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "directorio",
+    "permisos",
+    "edicion-masiva"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-04",
+   "related": [
+    "dom-residentes"
+   ],
+   "source_refs": [
+    "qa-review-text/borrador-ticket-permisos-edicion-masiva-excel.md"
+   ],
+   "sha256": "349debaed8b0d3b35cbe221f0e47ab814e0d1d6d1a51c98b45c42f4206306494"
+  },
+  {
+   "path": "40-epicas/agsvk-4491-pagos-masivos.md",
+   "id": "epic-agsvk-4491-pagos-masivos",
+   "title": "AGSVK-4491 · Pagos masivos (plantillas ingresosdif)",
+   "category": "epic",
+   "domain": "pagos",
+   "projects": [
+    "backend-nest",
+    "web-angular"
+   ],
+   "tags": [
+    "pagos-masivos",
+    "plantillas",
+    "migracion"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-27",
+   "related": [
+    "dom-pagos"
+   ],
+   "source_refs": [
+    "mem-qa-review/pagos-masivos-4491-qa.md"
+   ],
+   "sha256": "e9b2a6fbca084d06cd50fffbb241b46b4e2daa561ef85f7daafee34e20748d64"
+  },
+  {
+   "path": "40-epicas/agsvk-4493-importaciones.md",
+   "id": "epic-agsvk-4493-importaciones",
+   "title": "AGSVK-4493 · Importaciones por CSV y helpers compartidos",
+   "category": "epic",
+   "domain": "control-egresos",
+   "projects": [
+    "backend-nest",
+    "web-angular"
+   ],
+   "tags": [
+    "importacion",
+    "csv",
+    "permisos",
+    "migracion"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-control-egresos-importacion",
+    "dom-pagos",
+    "epic-agsvk-4458-control-egresos",
+    "epic-agsvk-4494-captura-pagos"
+   ],
+   "source_refs": [
+    "mem-qa-review/control-egresos-nest-qa.md",
+    "mem-qa-review/captura-pagos-4494-qa.md"
+   ],
+   "sha256": "a0828766672138fbb0b642d64431d32ee0811a6c3d5debff22df3b0dd56e6fa0"
+  },
+  {
+   "path": "40-epicas/agsvk-4494-captura-pagos.md",
+   "id": "epic-agsvk-4494-captura-pagos",
+   "title": "AGSVK-4494 · Captura de pagos de terceros y anticipados (Nest/Angular)",
+   "category": "epic",
+   "domain": "pagos",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "pagos",
+    "anticipados",
+    "terceros",
+    "migracion"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-pagos",
+    "dom-control-ingresos",
+    "epic-agsvk-4493-importaciones"
+   ],
+   "source_refs": [
+    "mem-qa-review/captura-pagos-4494-qa.md"
+   ],
+   "sha256": "e771b362dcd610d621017f0fdc95253a34f8990b0f20fb5aa82b945da2464d35"
+  },
+  {
+   "path": "40-epicas/agsvk-4607-aria-whatsapp-residentes.md",
+   "id": "epic-agsvk-4607-aria-whatsapp-residentes",
+   "title": "AGSVK-4607 · Canal de WhatsApp para residentes (Aria)",
+   "category": "epic",
+   "domain": "asistente-aria",
+   "projects": [
+    "aria"
+   ],
+   "tags": [
+    "aria",
+    "whatsapp",
+    "residentes"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-27",
+   "related": [
+    "dom-asistente-aria",
+    "epic-agsvk-5628-aria-accesos"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/dominio.md",
+    "qa-review-pdf/Aria/Reporte QA ARIA (WhatsApp Residentes).pdf",
+    "mem-qa-review/vivook-agents-local-evals.md"
+   ],
+   "sha256": "db1fc7a07622db8d3874d6e167fea0522c9962eb8b1a016d86b52790640b36ac"
+  },
+  {
+   "path": "40-epicas/agsvk-5154-marketing-northstar.md",
+   "id": "epic-agsvk-5154-marketing-northstar",
+   "title": "AGSVK-5154 Marketing Northstar (atribución, lead, Pixel, demo, eventos, cliente)",
+   "category": "epic",
+   "projects": [
+    "marketing-seo",
+    "crm",
+    "backend-node",
+    "backend-nest",
+    "web-angular"
+   ],
+   "tags": [
+    "agsvk-5154",
+    "atribucion",
+    "utm",
+    "pixel",
+    "ga4",
+    "demo",
+    "customer-type",
+    "subscribe-date",
+    "crm"
+   ],
+   "confidence": "historical",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-02",
+   "related": [
+    "proj-marketing-seo",
+    "proj-crm"
+   ],
+   "source_refs": [
+    "skill-qa-epica-atribucion-marketing/SKILL.md",
+    "skill-revisar-ticket/SKILL.md",
+    "skill-revisar-ticket/referencia/estado-por-ticket.md",
+    "mem-qa-review/otp-whatsapp-verificacion-qa.md",
+    "mem-qa-review/crm-sin-ambiente-test.md"
+   ],
+   "sha256": "b62b8369add32d2c8c2a08d2de65e9949d8e9f7a5b5506aee099fa86dcf04ecd"
+  },
+  {
+   "path": "40-epicas/agsvk-5283-monato.md",
+   "id": "epic-agsvk-5283-monato",
+   "title": "AGSVK-5283 · Monato como segundo riel SPEI",
+   "category": "epic",
+   "domain": "pagos",
+   "projects": [
+    "monato",
+    "backend-nest",
+    "crm",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "monato",
+    "spei",
+    "stp",
+    "clabe",
+    "retransferencias",
+    "cep"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-pagos-spei-stp-monato",
+    "dom-pagos",
+    "dom-control-ingresos"
+   ],
+   "source_refs": [
+    "mem-qa-review/monato-epica-5283-qa.md",
+    "qa-review-text/AGSVK-5565-salida-local.txt"
+   ],
+   "sha256": "8261e790a5d05a10c3389dca76346a40468fd8f8cfa635fb76f16e4edbfa98e2"
+  },
+  {
+   "path": "40-epicas/agsvk-5531-verificacion-telefono.md",
+   "id": "epic-agsvk-5531-verificacion-telefono",
+   "title": "AGSVK-5531 · Verificación del teléfono por WhatsApp (OTP) en formularios de prospectos",
+   "category": "epic",
+   "domain": "prospectos-registro",
+   "projects": [
+    "marketing-seo",
+    "web-angular",
+    "crm"
+   ],
+   "tags": [
+    "otp",
+    "whatsapp",
+    "prospectos",
+    "recaptcha"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-02",
+   "related": [
+    "dom-prospectos-registro"
+   ],
+   "source_refs": [
+    "mem-qa-review/otp-whatsapp-verificacion-qa.md"
+   ],
+   "sha256": "a9a48072bbe2d7d24e3599be63578aceffb937466ab1646e16e0841edb78f2da"
+  },
+  {
+   "path": "40-epicas/agsvk-5628-aria-accesos.md",
+   "id": "epic-agsvk-5628-aria-accesos",
+   "title": "AGSVK-5628 · Autorización de visitas por app y WhatsApp (Aria accesos)",
+   "category": "epic",
+   "domain": "accesos",
+   "projects": [
+    "mobile",
+    "backend-nest",
+    "aria"
+   ],
+   "tags": [
+    "accesos",
+    "whatsapp",
+    "aria",
+    "autorizacion",
+    "piloto"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "dom-accesos",
+    "dom-asistente-aria"
+   ],
+   "source_refs": [
+    "mem-qa-review/aria-accesos-5628-qa.md",
+    "qa-review-text/K3-AGSVK-5638-borrador.md"
+   ],
+   "sha256": "e75b4625ef1a942abfe1af0e8427f18cba85ca8cbafef32f8a817b55440e54be"
+  },
+  {
+   "path": "40-epicas/agsvk-5657-nexpass.md",
+   "id": "epic-agsvk-5657-nexpass",
+   "title": "AGSVK-5657 · Nexpass grupos de puertas y permisos por subsección",
+   "category": "epic",
+   "domain": "accesos",
+   "projects": [
+    "backend-nest",
+    "web-angular"
+   ],
+   "tags": [
+    "nexpass",
+    "hikvision",
+    "syscom",
+    "subsecciones",
+    "puertas"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-27",
+   "related": [
+    "dom-accesos-nexpass",
+    "dom-accesos"
+   ],
+   "source_refs": [
+    "mem-qa-review/nexpass-epica-5657-qa.md"
+   ],
+   "sha256": "d65dc5a8746f3db9118c5356c4dd001a87b89de5448d66be8b8b969109fe25e9"
+  },
+  {
+   "path": "40-epicas/agsvk-5922-seo-northstar.md",
+   "id": "epic-agsvk-5922-seo-northstar",
+   "title": "AGSVK-5922 · Marketing Northstar, requerimientos técnicos de SEO",
+   "category": "epic",
+   "projects": [
+    "marketing-seo",
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "seo",
+    "indexacion",
+    "redirecciones",
+    "htaccess",
+    "northstar"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "source_refs": [
+    "mem-qa-review/seo-northstar-qa-herramientas.md"
+   ],
+   "sha256": "5515be2c3a7b489bfdcbe3b4b1efcb367b469766df46eb1394422b53b2bb5bed"
+  },
+  {
+   "path": "40-epicas/registro-de-tickets/agsvk-0000-5449.md",
+   "id": "epic-registro-0000-5449",
+   "title": "Registro de tickets revisados por QA (AGSVK menores a 5450, parte A)",
+   "category": "epic",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "backend-nest",
+    "mobile",
+    "aria",
+    "crm",
+    "marketing-seo"
+   ],
+   "tags": [
+    "registro",
+    "bitacora",
+    "historial",
+    "tickets",
+    "marketing-northstar"
+   ],
+   "confidence": "historical",
+   "status": "historical",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "inbox-historial-0000-5449"
+   ],
+   "source_refs": [
+    "qa-review-text/resultados-AGSVK-5044-20261110.md",
+    "qa-review-text/AGSVK-5154 Marketing Northstar/README.md",
+    "qa-review-text/AGSVK-5447 Doble timbrado/resultados-AGSVK-5447-20261029-1757.md"
+   ],
+   "sha256": "95376b275832848044ee9a41ed5f98866bbae744922da0cc8a120053b305bf9f"
+  },
+  {
+   "path": "40-epicas/registro-de-tickets/agsvk-5450-5599.md",
+   "id": "epic-registro-5450-5599",
+   "title": "Registro de tickets revisados AGSVK-5450 a AGSVK-5599",
+   "category": "epic",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "mobile",
+    "monato",
+    "crm",
+    "marketing-seo"
+   ],
+   "tags": [
+    "registro",
+    "bitacora",
+    "historial-qa",
+    "agsvk-5450-5599"
+   ],
+   "confidence": "documented",
+   "status": "historical",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-30",
+   "source_refs": [
+    "qa-review-text/ (83 archivos de planes, resultados y evidencias de texto de AGSVK-5450 a 5599; lista completa en docs/migration/parts/historial-b.md)"
+   ],
+   "sha256": "e75d27608f92516c9be4f37517fd8efac6a7cf6051921dd03aae587cb6dfffb6"
+  },
+  {
+   "path": "40-epicas/registro-de-tickets/agsvk-5600-9999.md",
+   "id": "epic-registro-5600-9999",
+   "title": "Registro de tickets AGSVK 5600-9999 revisados por QA (planes, resultados y evidencias)",
+   "category": "epic",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "backend-nest",
+    "mobile",
+    "aria",
+    "monato",
+    "crm",
+    "marketing-seo"
+   ],
+   "tags": [
+    "registro",
+    "bitacora",
+    "historial",
+    "agsvk",
+    "monato",
+    "otp",
+    "nexpass",
+    "pagos"
+   ],
+   "confidence": "historical",
+   "status": "historical",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "inbox-historial-5600-9999"
+   ],
+   "source_refs": [
+    "qa-review-text/plan-pruebas-AGSVK-5604-20261117.md",
+    "qa-review-text/plan-pruebas-AGSVK-5609-20261123.md",
+    "qa-review-text/plan-pruebas-AGSVK-5612-20261202.md",
+    "qa-review-text/plan-pruebas-AGSVK-5615-20261118-1105.md",
+    "qa-review-text/plan-pruebas-AGSVK-5616-20261118-1313.md",
+    "qa-review-text/plan-pruebas-AGSVK-5623-20261113-1250.md",
+    "qa-review-text/plan-pruebas-AGSVK-5655-20261126.md",
+    "qa-review-text/plan-pruebas-AGSVK-5674-20261118.md",
+    "qa-review-text/plan-pruebas-AGSVK-5688-20261119.md",
+    "qa-review-text/plan-pruebas-AGSVK-5690-20261119-1727.md",
+    "qa-review-text/plan-pruebas-AGSVK-5698-20261123.md",
+    "qa-review-text/plan-pruebas-AGSVK-5702-20261201-1449.md",
+    "qa-review-text/plan-pruebas-AGSVK-5716-20261125.md",
+    "qa-review-text/plan-pruebas-AGSVK-5718-20261120-1132.md",
+    "qa-review-text/plan-pruebas-AGSVK-5722-20261123-1546.md",
+    "qa-review-text/plan-pruebas-AGSVK-5723-20261123.md",
+    "qa-review-text/plan-pruebas-AGSVK-5724-20261123.md",
+    "qa-review-text/plan-pruebas-AGSVK-5727-20261127.md",
+    "qa-review-text/plan-pruebas-AGSVK-5766-20261120-1035.md",
+    "qa-review-text/plan-pruebas-AGSVK-5793-20261124.md",
+    "qa-review-text/plan-pruebas-AGSVK-5860-20261204-1226.md",
+    "qa-review-text/resultados-AGSVK-5604-20261117.md",
+    "qa-review-text/resultados-AGSVK-5609-20261123.md",
+    "qa-review-text/resultados-AGSVK-5611-20261124.md",
+    "qa-review-text/resultados-AGSVK-5612-20261202.md",
+    "qa-review-text/resultados-AGSVK-5615-20261118.md",
+    "qa-review-text/resultados-AGSVK-5619-20261127.md",
+    "qa-review-text/resultados-AGSVK-5627-20261127.md",
+    "qa-review-text/resultados-AGSVK-5631-20261125.md",
+    "qa-review-text/resultados-AGSVK-5631-20261126.md",
+    "qa-review-text/resultados-AGSVK-5633-20261125.md",
+    "qa-review-text/resultados-AGSVK-5655-20261126.md",
+    "qa-review-text/resultados-AGSVK-5674-20261118.md",
+    "qa-review-text/resultados-AGSVK-5681-20261124.md",
+    "qa-review-text/resultados-AGSVK-5683-20261124.md",
+    "qa-review-text/resultados-AGSVK-5683-retest-20261125.md",
+    "qa-review-text/resultados-AGSVK-5688-20261119.md",
+    "qa-review-text/resultados-AGSVK-5688-retest-20261120.md",
+    "qa-review-text/resultados-AGSVK-5695-20261127.md",
+    "qa-review-text/resultados-AGSVK-5695-20261130.md",
+    "qa-review-text/resultados-AGSVK-5698-20261123.md",
+    "qa-review-text/resultados-AGSVK-5701-20261127.md",
+    "qa-review-text/resultados-AGSVK-5702-20261201.md",
+    "qa-review-text/resultados-AGSVK-5716-20261125.md",
+    "qa-review-text/resultados-AGSVK-5718-20261120.md",
+    "qa-review-text/resultados-AGSVK-5719-20261123.md",
+    "qa-review-text/resultados-AGSVK-5722-20261123.md",
+    "qa-review-text/resultados-AGSVK-5723-20261123.md",
+    "qa-review-text/resultados-AGSVK-5724-20261123.md",
+    "qa-review-text/resultados-AGSVK-5725-20261123.md",
+    "qa-review-text/resultados-AGSVK-5726-20261123.md",
+    "qa-review-text/resultados-AGSVK-5727-20261127.md",
+    "qa-review-text/resultados-AGSVK-5771-20261124.md",
+    "qa-review-text/resultados-AGSVK-5793-20261124.md",
+    "qa-review-text/resultados-AGSVK-5794-20261124.md",
+    "qa-review-text/resultados-AGSVK-5802-20261124.md",
+    "qa-review-text/resultados-AGSVK-5839-20261130.md",
+    "qa-review-text/resultados-AGSVK-5843-20261130.md",
+    "qa-review-text/resultados-AGSVK-5843-retest-20261201.md",
+    "qa-review-text/resultados-AGSVK-5843-retest2-20261201.md",
+    "qa-review-text/resultados-AGSVK-5844-20261127.md",
+    "qa-review-text/resultados-AGSVK-5856-20261201.md",
+    "qa-review-text/resultados-AGSVK-5857-20261201.md",
+    "qa-review-text/resultados-AGSVK-5859-20261204.md",
+    "qa-review-text/resultados-AGSVK-5860-20261204.md",
+    "qa-review-text/resultados-AGSVK-5861-20261204.md",
+    "qa-review-text/resultados-AGSVK-5872-20261203.md",
+    "qa-review-text/evidencia-AGSVK-5604/out-errores.txt",
+    "qa-review-text/evidencia-AGSVK-5604/out-principal.txt",
+    "qa-review-text/evidencia-AGSVK-5616/resultado-qa-20261118.md",
+    "qa-review-text/evidencia-AGSVK-5631/04-config_nest-logcat.txt",
+    "qa-review-text/evidencia-AGSVK-5739/resultados-AGSVK-5739-20261124.md",
+    "qa-review-text/evidencia-AGSVK-5740/resultados-AGSVK-5740-20261124.md",
+    "qa-review-text/evidencia-AGSVK-5824/respuesta-node-local-v2.txt",
+    "qa-review-text/evidencia-AGSVK-5824/respuesta-node-local.txt",
+    "qa-review-text/evidencia-AGSVK-5824/resultado-simulacion-v2.txt",
+    "qa-review-text/evidencia-AGSVK-5824/resultado-simulacion.txt",
+    "qa-review-text/evidencia-AGSVK-5833/resultados.md",
+    "qa-review-text/evidencia-AGSVK-5843/salida-local.txt",
+    "qa-review-text/evidencia-AGSVK-5843/retest-20261201b/salida-local.txt",
+    "qa-review-text/evidencia-AGSVK-5844/README.md",
+    "qa-review-text/evidencia-AGSVK-5854/act-932882.txt",
+    "qa-review-text/evidencia-AGSVK-5854/act-932882b.txt",
+    "qa-review-text/evidencia-AGSVK-5854/act-932883-antes.txt",
+    "qa-review-text/evidencia-AGSVK-5854/act-932883.txt",
+    "qa-review-text/evidencia-AGSVK-5854/create.txt",
+    "qa-review-text/evidencia-AGSVK-5854/err.txt",
+    "qa-review-text/evidencia-AGSVK-5854/nest-932883.txt",
+    "qa-review-text/evidencia-AGSVK-5854/tours.txt",
+    "qa-review-text/evidencia-AGSVK-5856/salida5856.txt",
+    "qa-review-text/evidencia-AGSVK-5859/jest-alta-cobro.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-BASE-alta.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-BASE.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-crm-MAIN.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-crm-PR.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-PR-alta.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-PR.txt",
+    "qa-review-text/evidencia-AGSVK-5860/jest5860.txt",
+    "qa-review-text/evidencia-AGSVK-5860/mig-corrida1.txt",
+    "qa-review-text/evidencia-AGSVK-5860/mig-corrida2.txt",
+    "qa-review-text/evidencia-AGSVK-5860/salida5860.txt",
+    "qa-review-text/evidencia-AGSVK-5860/propuesta/observacion-jira.md",
+    "qa-review-text/evidencia-AGSVK-5861/barrido5861.txt",
+    "qa-review-text/evidencia-AGSVK-5861/jest-894.txt",
+    "qa-review-text/evidencia-AGSVK-5861/jest-testing.txt",
+    "qa-review-text/evidencia-AGSVK-5861/salida5861.txt"
+   ],
+   "sha256": "2ef9a51c4ccdd9aa152bb4629f60df8c4aab2c9d02699fa714b4873c869b2dff"
+  },
+  {
+   "path": "50-estrategias-prueba/api/README.md",
+   "id": "strat-api",
+   "title": "Estrategia API — pruebas de endpoints Nest y Node",
+   "category": "test-strategy",
+   "projects": [
+    "backend-nest",
+    "backend-node",
+    "monato",
+    "aria"
+   ],
+   "tags": [
+    "api",
+    "nest",
+    "node",
+    "jwt",
+    "curl",
+    "contrato",
+    "paridad",
+    "estrategia"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-02",
+   "related": [
+    "strat-api-qa-local",
+    "strat-api-comparar-endpoints",
+    "strat-code-review",
+    "strat-playwright-web"
+   ],
+   "source_refs": [
+    "mem-qa-review/tokens-nest-firmados-api-test.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/probar-en-ambiente-real-si-menos-15-min.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/.claude/skills/comparar-endpoints-migracion-mejorada/SKILL.md",
+    "skill-plan-de-pruebas-vivook/SKILL.md",
+    "skill-test-plan/SKILL.md"
+   ],
+   "sha256": "fbfc7d70ba4b60544bf4e90244574d9a55f4c391e2a652200af13eefee2eb8a7"
+  },
+  {
+   "path": "50-estrategias-prueba/api/comparar-endpoints-migracion.md",
+   "id": "strat-api-comparar-endpoints",
+   "title": "Comparar endpoints de migración Node → Nest desde un PR (modo contrato y respuestas reales)",
+   "category": "test-strategy",
+   "projects": [
+    "backend-nest",
+    "backend-node"
+   ],
+   "tags": [
+    "migracion",
+    "paridad",
+    "contrato",
+    "gh",
+    "curl",
+    "nest",
+    "node",
+    "migration-tracker"
+   ],
+   "confidence": "documented",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-10-22",
+   "related": [
+    "strat-api",
+    "strat-code-review"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/.claude/skills/comparar-endpoints-migracion/SKILL.md",
+    "repo-vivook-qa-docs/.claude/skills/comparar-endpoints-migracion/reference.md",
+    "repo-vivook-qa-docs/.claude/skills/comparar-endpoints-migracion-mejorada/SKILL.md",
+    "repo-vivook-qa-docs/.claude/skills/comparar-endpoints-migracion-mejorada/reference.md",
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md"
+   ],
+   "sha256": "232c23611d88e9afb1ed2c2669dc5aa1956ccae1ee83b6be4ff891542e3973a9"
+  },
+  {
+   "path": "50-estrategias-prueba/api/qa-local-node-nest-sin-escribir.md",
+   "id": "strat-api-qa-local",
+   "title": "QA local de node/nest (y fronts) contra la base de producción sin escribir ni enviar",
+   "category": "test-strategy",
+   "projects": [
+    "backend-node",
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril",
+    "mobile",
+    "monato"
+   ],
+   "tags": [
+    "local",
+    "node",
+    "nest",
+    "precarga",
+    "mailgun",
+    "bloqueo-escrituras",
+    "mariadb",
+    "e2e",
+    "monato"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-30",
+   "related": [
+    "strat-api",
+    "strat-playwright-web-tecnicas-navegador",
+    "strat-mobile"
+   ],
+   "source_refs": [
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md"
+   ],
+   "sha256": "0acfbc01291713f135935a6f298ebf2dabdd3a90169f613e1c8bce96f80463be"
+  },
+  {
+   "path": "50-estrategias-prueba/code-review/README.md",
+   "id": "strat-code-review",
+   "title": "Estrategia CODE_REVIEW — lectura del PR, consumidores y tests del repo",
+   "category": "test-strategy",
+   "projects": [
+    "backend-nest",
+    "backend-node",
+    "web-angular",
+    "legacy-php-mithril",
+    "mobile"
+   ],
+   "tags": [
+    "code-review",
+    "pr",
+    "gh",
+    "diff",
+    "consumidores",
+    "test-plan",
+    "paridad",
+    "estrategia"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "strat-api",
+    "strat-api-comparar-endpoints",
+    "strat-manual-plan"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/SKILL.md",
+    "skill-revisar-ticket/SKILL.md",
+    "qa-review-text/mejoras-auto-qa-AGSVK-5190.md",
+    "skill-test-plan/SKILL.md",
+    "skill-test-plan/README.md",
+    "skill-test-plan/template.md",
+    "repo-vivook-qa-docs/.claude/skills/comparar-endpoints-migracion-mejorada/SKILL.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "mem-qa-review/seo-northstar-qa-herramientas.md"
+   ],
+   "sha256": "5efabdf76d9b6b1108880cfbd9194cff524cf12ac772af011b4f28a990526257"
+  },
+  {
+   "path": "50-estrategias-prueba/manual/README.md",
+   "id": "strat-manual",
+   "title": "Estrategia MANUAL — plan de pruebas, revisión humana y verificación de entregables",
+   "category": "test-strategy",
+   "tags": [
+    "manual",
+    "plan-de-pruebas",
+    "revision-humana",
+    "evidencia",
+    "jira",
+    "estrategia"
+   ],
+   "confidence": "documented",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "strat-manual-plan",
+    "strat-manual-entregables",
+    "strat-playwright-web",
+    "strat-mobile",
+    "strat-api",
+    "strat-code-review"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/SKILL.md",
+    "skill-plan-de-pruebas-vivook/referencia/plantilla-plan.md",
+    "mem-qa-review/adjuntar-evidencia-jira-chrome.md",
+    "mem-qa-review/probar-en-ambiente-real-si-menos-15-min.md",
+    "mem-qa-review/replicar-bug-natural-no-forzado.md",
+    "mem-qa-review/excel-csv-validar-formato.md",
+    "mem-qa-review/correos-celular-tabla-sin-scroll.md",
+    "mem-qa-review/seo-northstar-qa-herramientas.md"
+   ],
+   "sha256": "8024ebd731c2a2b3e92f56d164cea05080df55e2ee80f01bdb052579c85a7cf2"
+  },
+  {
+   "path": "50-estrategias-prueba/manual/plan-de-pruebas-ticket.md",
+   "id": "strat-manual-plan",
+   "title": "Plan de pruebas de un ticket AGSVK (procedimiento, plantilla y calibración)",
+   "category": "test-strategy",
+   "tags": [
+    "plan-de-pruebas",
+    "plantilla",
+    "jira",
+    "casos",
+    "lee-escribe",
+    "calibracion"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-01",
+   "related": [
+    "strat-manual",
+    "strat-code-review",
+    "strat-mobile"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/SKILL.md",
+    "skill-plan-de-pruebas-vivook/referencia/plantilla-plan.md",
+    "skill-plan-de-pruebas-vivook/ejemplos/plan-AGSVK-5360.md",
+    "mem-qa-review/excel-csv-validar-formato.md"
+   ],
+   "sha256": "fbf6a22b866f6f86a2cfb4ddec1aa56cf72990246e6b428b124500efa6de635e"
+  },
+  {
+   "path": "50-estrategias-prueba/manual/verificaciones-de-entregables.md",
+   "id": "strat-manual-entregables",
+   "title": "Verificación de entregables (CSV/Excel, correos HTML, SEO técnico)",
+   "category": "test-strategy",
+   "projects": [
+    "web-angular",
+    "backend-nest",
+    "marketing-seo"
+   ],
+   "tags": [
+    "excel",
+    "csv",
+    "correos",
+    "responsive",
+    "seo",
+    "indexacion",
+    "redirecciones",
+    "revision-humana"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "strat-manual",
+    "strat-mobile",
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "source_refs": [
+    "mem-qa-review/excel-csv-validar-formato.md",
+    "mem-qa-review/correos-celular-tabla-sin-scroll.md",
+    "mem-qa-review/seo-northstar-qa-herramientas.md",
+    "mem-qa-review/app-beta-play-emulador.md"
+   ],
+   "sha256": "7d583100792cb309cf521778077e86fcfd31e8edfe726110c0181109cf1e483a"
+  },
+  {
+   "path": "50-estrategias-prueba/mobile/README.md",
+   "id": "strat-mobile",
+   "title": "Estrategia MOBILE — app React Native en emuladores Android",
+   "category": "test-strategy",
+   "projects": [
+    "mobile",
+    "backend-nest",
+    "backend-node"
+   ],
+   "tags": [
+    "mobile",
+    "android",
+    "emulador",
+    "adb",
+    "logcat",
+    "firebase-analytics",
+    "play-beta",
+    "react-native",
+    "estrategia"
+   ],
+   "confidence": "historical",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "strat-mobile-rama-metro",
+    "strat-api",
+    "strat-manual"
+   ],
+   "source_refs": [
+    "mem-qa-review/app-beta-play-emulador.md",
+    "mem-qa-review/mobile-canvas-rama-con-metro.md",
+    "mem-qa-review/firebase-analytics-app-logcat.md",
+    "mem-qa-review/replicar-bug-natural-no-forzado.md",
+    "mem-qa-review/correos-celular-tabla-sin-scroll.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md",
+    "skill-plan-de-pruebas-vivook/SKILL.md",
+    "skill-plan-de-pruebas-vivook/ejemplos/plan-AGSVK-5360.md"
+   ],
+   "sha256": "c95e1d8e71a148e166967ac86160a003c35c7ae37f5068a4b49a119ab88b50e0"
+  },
+  {
+   "path": "50-estrategias-prueba/mobile/rama-mobile-canvas-con-metro.md",
+   "id": "strat-mobile-rama-metro",
+   "title": "Probar una rama de mobile-canvas sin APK del dev (build debug + Metro)",
+   "category": "test-strategy",
+   "projects": [
+    "mobile",
+    "backend-nest",
+    "backend-node"
+   ],
+   "tags": [
+    "mobile",
+    "metro",
+    "react-native",
+    "gradle",
+    "worktree",
+    "emulador",
+    "root",
+    "iptables"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-30",
+   "related": [
+    "strat-mobile",
+    "strat-api-qa-local"
+   ],
+   "source_refs": [
+    "mem-qa-review/mobile-canvas-rama-con-metro.md"
+   ],
+   "sha256": "ecda100511be0acef351224b51b8c69b27bc836d08f32e3151dbcd495d0bf3c3"
+  },
+  {
+   "path": "50-estrategias-prueba/playwright-web/README.md",
+   "id": "strat-playwright-web",
+   "title": "Estrategia PLAYWRIGHT — pruebas web automatizadas y en navegador",
+   "category": "test-strategy",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "marketing-seo"
+   ],
+   "tags": [
+    "playwright",
+    "navegador",
+    "web",
+    "angular",
+    "mithril",
+    "e2e",
+    "estrategia"
+   ],
+   "confidence": "documented",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "strat-playwright-web-framework",
+    "strat-playwright-web-protocolos",
+    "strat-playwright-web-gotchas",
+    "strat-playwright-web-tecnicas-navegador",
+    "strat-playwright-web-guias-usuario",
+    "strat-api",
+    "strat-manual"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/README.md",
+    "repo-vivook-qa-docs/ONBOARDING.md",
+    "repo-vivook-qa-docs/docs/practicas-de-trabajo.md",
+    "mem-qa-review/posthog-captura-en-navegador.md",
+    "mem-qa-review/responsive-con-iframe-mismo-origen.md",
+    "mem-qa-review/angular-local-contra-backends-test.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md"
+   ],
+   "sha256": "2f3d0094270faf6c39751bbba9f30a2c22ddeab8b61f0a68002d48bca18f66c0"
+  },
+  {
+   "path": "50-estrategias-prueba/playwright-web/framework-vivook-qa.md",
+   "id": "strat-playwright-web-framework",
+   "title": "Framework Vivook-QA (Playwright) — estructura, comandos, convenciones y CI",
+   "category": "test-strategy",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-nest",
+    "backend-node",
+    "aria"
+   ],
+   "tags": [
+    "playwright",
+    "framework",
+    "vivook-qa",
+    "ci",
+    "pr-smoke",
+    "convenciones",
+    "comandos"
+   ],
+   "confidence": "documented",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-10-22",
+   "related": [
+    "strat-playwright-web",
+    "strat-playwright-web-protocolos",
+    "strat-playwright-web-gotchas"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/README.md",
+    "repo-vivook-qa-docs/COMMANDS.md",
+    "repo-vivook-qa-docs/ONBOARDING.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/PLAYBOOK.md",
+    "repo-vivook-qa-docs/docs/practicas-de-trabajo.md",
+    "repo-vivook-qa-docs/docs/ci/INTEGRACION-EQUIPO-DEV.md",
+    "repo-vivook-qa-docs/docs/ci/qa-pr.yml",
+    "repo-vivook-qa-docs/docs/por-que-existe.md"
+   ],
+   "sha256": "182cd9f4b05918d3194d5192898ee255cc61c0eed49bdc3033c3f8ee21fc1d84"
+  },
+  {
+   "path": "50-estrategias-prueba/playwright-web/gotchas-y-selectores.md",
+   "id": "strat-playwright-web-gotchas",
+   "title": "Gotchas de Playwright en Vivook y selectores validados por módulo",
+   "category": "test-strategy",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-nest"
+   ],
+   "tags": [
+    "playwright",
+    "selectores",
+    "angular-material",
+    "ag-grid",
+    "tinymce",
+    "quill",
+    "login",
+    "comunicacion",
+    "tickets"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-10-22",
+   "related": [
+    "strat-playwright-web",
+    "strat-playwright-web-framework",
+    "strat-playwright-web-guias-usuario"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/docs/vivook-login.md",
+    "repo-vivook-qa-docs/docs/vivook-comunicacion.md",
+    "repo-vivook-qa-docs/docs/vivook-tickets.md",
+    "repo-vivook-qa-docs/docs/vivook-endpoints.md",
+    "repo-vivook-qa-docs/.claude/skills/guias-usuario/SKILL.md",
+    "repo-vivook-qa-docs/docs/plataforma.md"
+   ],
+   "sha256": "d7b6bf7d7f55c29381f4dd87d36ff0b41f20cc4ea480fe6e4026738ab808dbf9"
+  },
+  {
+   "path": "50-estrategias-prueba/playwright-web/guias-de-usuario.md",
+   "id": "strat-playwright-web-guias-usuario",
+   "title": "Guías de usuario con capturas reales (skill guias-usuario del framework Vivook-QA)",
+   "category": "test-strategy",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "guias-usuario",
+    "playwright",
+    "capturas",
+    "html",
+    "documentacion"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-10-22",
+   "related": [
+    "strat-playwright-web-framework",
+    "strat-playwright-web-gotchas"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/.claude/skills/guias-usuario/SKILL.md",
+    "repo-vivook-qa-docs/docs/practicas-de-trabajo.md"
+   ],
+   "sha256": "dab09c35a4c1f8e77f7350a91ae96f79254fbc7ed8052a0bd6f69ac07c03d6cf"
+  },
+  {
+   "path": "50-estrategias-prueba/playwright-web/protocolos.md",
+   "id": "strat-playwright-web-protocolos",
+   "title": "Protocolos del framework Vivook-QA (KRONOS, GODIN, NEMESIS, Maullido Feroz, Juego de Gemelas, Bola de Nieve)",
+   "category": "test-strategy",
+   "projects": [
+    "web-angular",
+    "backend-nest",
+    "backend-node"
+   ],
+   "tags": [
+    "kronos",
+    "godin",
+    "nemesis",
+    "maullido-feroz",
+    "juego-de-gemelas",
+    "bola-de-nieve",
+    "supabase",
+    "protocolos"
+   ],
+   "confidence": "documented",
+   "status": "conflict",
+   "sensitivity": "internal",
+   "documented_at": "2026-10-22",
+   "related": [
+    "strat-playwright-web-framework",
+    "strat-api"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/KRONOS.md",
+    "repo-vivook-qa-docs/PLAYBOOK.md",
+    "repo-vivook-qa-docs/docs/protocolos.md",
+    "repo-vivook-qa-docs/CLAUDE.md"
+   ],
+   "sha256": "e1dece510eec21f8c9f59b00b57c499283067904311a46166cd09675e63a25b8"
+  },
+  {
+   "path": "50-estrategias-prueba/playwright-web/tecnicas-en-navegador.md",
+   "id": "strat-playwright-web-tecnicas-navegador",
+   "title": "Técnicas probadas en navegador en vivo (PostHog, responsive, front local, capturas sin envío)",
+   "category": "test-strategy",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "marketing-seo"
+   ],
+   "tags": [
+    "navegador",
+    "posthog",
+    "responsive",
+    "iframe",
+    "angular-local",
+    "proxy",
+    "xhr",
+    "excel",
+    "analitica"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "strat-playwright-web",
+    "strat-api-qa-local",
+    "strat-manual"
+   ],
+   "source_refs": [
+    "mem-qa-review/posthog-captura-en-navegador.md",
+    "mem-qa-review/responsive-con-iframe-mismo-origen.md",
+    "mem-qa-review/angular-local-contra-backends-test.md",
+    "mem-qa-review/qa-local-node-nest-sin-escribir.md"
+   ],
+   "sha256": "bc994b735b3b914a1bb16930970776ce70055d87587c1487c2512f385ac463cf"
+  },
+  {
+   "path": "60-datos-qa/entornos-autorizados.md",
+   "id": "data-entornos-autorizados",
+   "title": "Entornos y condominios autorizados para QA",
+   "category": "qa-data",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "backend-nest",
+    "mobile",
+    "crm"
+   ],
+   "tags": [
+    "datos-qa",
+    "condominios-de-prueba",
+    "autorizacion",
+    "restricciones",
+    "produccion"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-27",
+   "related": [
+    "plat-ambientes",
+    "data-fixtures-publicables"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/cuentas-qa.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "mem-qa-review/condo-oaxaca-city-test.md",
+    "mem-qa-review/condos-prueba-admins-externos.md",
+    "mem-qa-review/residencial-toluca-condo-en-prueba.md",
+    "mem-qa-review/syscom-chapultepec-edge.md",
+    "mem-qa-review/cfdi-test-sin-sandbox.md",
+    "mem-qa-review/crm-sin-ambiente-test.md",
+    "mem-qa-review/condo-status-letras.md",
+    "mem-qa-review/no-usar-daniel-maximiliano-ramirez.md",
+    "mem-qa-review/php-legacy-sin-ambiente-test.md",
+    "repo-vivook-qa-docs/CLAUDE.md"
+   ],
+   "sha256": "d130f970a134fe8ba4a9c62ccc1bc2cac05de9fe8fb422f36e07fa773b0e3875"
+  },
+  {
+   "path": "60-datos-qa/fixtures-publicables.md",
+   "id": "data-fixtures-publicables",
+   "title": "Datos de prueba publicables (condos, IDs, cuentas de prueba, convenciones y tokens)",
+   "category": "qa-data",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "backend-nest",
+    "mobile",
+    "crm"
+   ],
+   "tags": [
+    "datos-qa",
+    "fixtures",
+    "ids",
+    "tokens",
+    "emuladores",
+    "convenciones",
+    "limpieza"
+   ],
+   "confidence": "historical",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-02",
+   "related": [
+    "data-entornos-autorizados",
+    "plat-ambientes",
+    "plat-roles-y-permisos"
+   ],
+   "source_refs": [
+    "skill-plan-de-pruebas-vivook/referencia/cuentas-qa.md",
+    "skill-plan-de-pruebas-vivook/referencia/plataforma.md",
+    "mem-qa-review/condo-oaxaca-city-test.md",
+    "mem-qa-review/condo-status-letras.md",
+    "mem-qa-review/tokens-nest-firmados-api-test.md",
+    "mem-qa-review/correo-qa-alias-y-gmail.md",
+    "mem-qa-review/php-legacy-sin-ambiente-test.md",
+    "mem-qa-review/residencial-toluca-condo-en-prueba.md",
+    "mem-qa-review/syscom-chapultepec-edge.md",
+    "mem-qa-review/app-release-apunta-a-nest-prod.md",
+    "qa-review-text/qa-AGSVK-5341-ids.md",
+    "repo-vivook-qa-docs/CLAUDE.md"
+   ],
+   "sha256": "8d793efc8dc0d0d46c0282b6d6522227230ec3b60b65cbd0fe39a3c96bc3801f"
+  },
+  {
+   "path": "docs/architecture.md",
+   "id": "meta-architecture",
+   "title": "Arquitectura de vivook-qa-kb",
+   "category": "meta",
+   "tags": [
+    "arquitectura",
+    "capas",
+    "diseno"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "prompt de construcción vivook-qa-kb (2026-12-06)"
+   ],
+   "sha256": "18ddc23139af5db6e537d20153011b7240a86b17ec03fe5acda74e2edb86c810"
+  },
+  {
+   "path": "docs/auto-qa-integration.md",
+   "id": "meta-auto-qa-integration",
+   "title": "Integración futura con Auto-QA (contrato KnowledgeProvider)",
+   "category": "meta",
+   "tags": [
+    "auto-qa",
+    "integracion",
+    "contrato",
+    "reproducibilidad"
+   ],
+   "confidence": "documented",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "repo-auto-qa-docs/docs/project-context.md",
+    "repo-auto-qa-docs/docs/structured-audit-contract.md",
+    "repo-auto-qa-docs/docs/environment-configuration.md",
+    "qa-review-text/Claude/auto-qa-integracion-contexto-vivook.md",
+    "qa-review-text/mejoras-auto-qa-AGSVK-5190.md"
+   ],
+   "sha256": "239e7769e344136297efd64e2e4488daa8cf4b2910e23c25d3e0e99fc97cc844"
+  },
+  {
+   "path": "docs/contributing.md",
+   "id": "meta-contributing",
+   "title": "Cómo contribuir a vivook-qa-kb",
+   "category": "meta",
+   "tags": [
+    "contribucion",
+    "secretos",
+    "validacion"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "prompt de construcción vivook-qa-kb (2026-12-06)"
+   ],
+   "sha256": "552c179a9bfad1cb7e550d5168f22afc7526c0e1169981d9c5b4c117bef0c9a4"
+  },
+  {
+   "path": "docs/conventions.md",
+   "id": "meta-conventions",
+   "title": "Convenciones de documentos de la base",
+   "category": "meta",
+   "tags": [
+    "convenciones",
+    "metadatos",
+    "confianza"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "prompt de construcción vivook-qa-kb (2026-12-06)"
+   ],
+   "sha256": "6fd2ab27dbb96ceffec74a15b8b96a9a6b823b92e87383d0946f9df37aa762a0"
+  },
+  {
+   "path": "docs/migration/brief-migracion.md",
+   "id": "meta-brief-migracion",
+   "title": "Brief común para los agentes de migración (2026-12-06)",
+   "category": "meta",
+   "tags": [
+    "migracion",
+    "proceso"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "prompt de construcción vivook-qa-kb (2026-12-06)"
+   ],
+   "sha256": "a366bceb239e8b8585c0c00433ef60db466a6167e2ac8fd013709b1a853d438e"
+  },
+  {
+   "path": "docs/migration/migration-report.md",
+   "id": "meta-migration-report",
+   "title": "Reporte de la migración inicial (2026-12-06)",
+   "category": "meta",
+   "tags": [
+    "migracion",
+    "reporte"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "docs/migration/parts (9 partes) y source-manifest.json del respaldo"
+   ],
+   "sha256": "b00d526b6e0cc22d40695a0f62d691efb6f7f58abb38d4a769f751e77a072bf4"
+  },
+  {
+   "path": "docs/migration/source-inventory.md",
+   "id": "meta-source-inventory",
+   "title": "Inventario de fuentes de la migración (2026-12-06)",
+   "category": "meta",
+   "tags": [
+    "migracion"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "generado por scripts/build_migration_reports.py"
+   ],
+   "sha256": "c11c9f728b7b587f994e56f7e191825821c364f98493bfbc173fc1911610acec"
+  },
+  {
+   "path": "docs/migration/source-to-knowledge-map.md",
+   "id": "meta-source-to-knowledge-map",
+   "title": "Matriz de trazabilidad fuente → conocimiento",
+   "category": "meta",
+   "tags": [
+    "migracion"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "generado por scripts/build_migration_reports.py"
+   ],
+   "sha256": "ff48c10f04dcdde1af3e3b4462b5fa7aa8b6ba59402b3c31af408db3ed0970c9"
+  },
+  {
+   "path": "docs/portability.md",
+   "id": "meta-portability",
+   "title": "Portabilidad e instalación en otra PC o en otra IA",
+   "category": "meta",
+   "tags": [
+    "portabilidad",
+    "instalacion",
+    "respaldo",
+    "skills"
+   ],
+   "confidence": "documented",
+   "status": "current",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-06",
+   "source_refs": [
+    "prompt de construcción vivook-qa-kb (2026-12-06)"
+   ],
+   "sha256": "d71ae564cd804638bb69a3d16f0c9bb111cf50bebb5ebe03e4365338dd7d98dc"
+  },
+  {
+   "path": "inbox/pendientes-de-validacion/estrategias-hallazgos-y-mapa-vivook-qa.md",
+   "id": "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+   "title": "Conocimiento de plataforma y dominios encontrado en el repo Vivook-QA (para absorber por otras capas)",
+   "category": "inbox",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-nest",
+    "backend-node",
+    "mobile",
+    "marketing-seo"
+   ],
+   "tags": [
+    "hallazgos",
+    "mapa-plataforma",
+    "urls",
+    "seguridad",
+    "permisos",
+    "migracion",
+    "seo",
+    "pendiente"
+   ],
+   "confidence": "historical",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "strat-playwright-web",
+    "strat-playwright-web-framework"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/docs/hallazgos-abiertos.md",
+    "repo-vivook-qa-docs/docs/plataforma.md",
+    "repo-vivook-qa-docs/docs/por-que-existe.md",
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "mem-qa-review/seo-northstar-qa-herramientas.md"
+   ],
+   "sha256": "31d9204f0f6fc966c82b9db4269b8f69320c4ca1931fbd4e3ec821db3f394dfe"
+  },
+  {
+   "path": "inbox/pendientes-de-validacion/historial-0000-5449.md",
+   "id": "inbox-historial-0000-5449",
+   "title": "Conocimiento durable de los tickets AGSVK menores a 5450 (parte A), pendiente de validar",
+   "category": "inbox",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "backend-nest",
+    "mobile",
+    "aria",
+    "crm",
+    "marketing-seo"
+   ],
+   "tags": [
+    "historial",
+    "cfdi",
+    "doble-timbrado",
+    "autorregistro",
+    "onboarding",
+    "marketing",
+    "crm",
+    "legacy-vs-nuevo"
+   ],
+   "confidence": "historical",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-03",
+   "related": [
+    "epic-registro-0000-5449"
+   ],
+   "source_refs": [
+    "qa-review-text/AGSVK-5447 Doble timbrado/resultados-AGSVK-5447-20261029-1757.md",
+    "qa-review-text/plan-pruebas-AGSVK-5443-20261029-1937.md",
+    "qa-review-text/resultados-AGSVK-5444-20261105.md",
+    "qa-review-text/resultados-AGSVK-5442-20261103.md",
+    "qa-review-text/AGSVK-5154 Marketing Northstar/README.md"
+   ],
+   "sha256": "c73d930b5118a0a9e465bc35df16105a51d3962228ca11d7af8858327ec7ac95"
+  },
+  {
+   "path": "inbox/pendientes-de-validacion/historial-5450-5599.md",
+   "id": "inbox-historial-5450-5599",
+   "title": "Conocimiento durable encontrado en los planes y resultados de AGSVK-5450 a 5599",
+   "category": "inbox",
+   "projects": [
+    "backend-nest",
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "mobile",
+    "monato",
+    "crm",
+    "marketing-seo"
+   ],
+   "tags": [
+    "historial-qa",
+    "pendiente-de-validacion",
+    "agsvk-5450-5599",
+    "reglas",
+    "trampas"
+   ],
+   "confidence": "historical",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-30",
+   "related": [
+    "epic-registro-5450-5599"
+   ],
+   "source_refs": [
+    "qa-review-text/ (planes y resultados de AGSVK-5450 a 5599; lista en docs/migration/parts/historial-b.md)"
+   ],
+   "sha256": "96b1ac4e5f85870d8dfb86086282466dc129dcef14b2a473b4f16d4f2efca6bf"
+  },
+  {
+   "path": "inbox/pendientes-de-validacion/historial-5600-9999.md",
+   "id": "inbox-historial-5600-9999",
+   "title": "Conocimiento durable del historial AGSVK 5600-9999 (pendiente de validar)",
+   "category": "inbox",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril",
+    "backend-node",
+    "backend-nest",
+    "mobile",
+    "aria",
+    "monato",
+    "crm",
+    "marketing-seo"
+   ],
+   "tags": [
+    "historial",
+    "pendiente-de-validacion",
+    "monato",
+    "otp",
+    "nexpass",
+    "pagos",
+    "egresos",
+    "accesos",
+    "seguridad"
+   ],
+   "confidence": "historical",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-12-04",
+   "related": [
+    "epic-registro-5600-9999"
+   ],
+   "source_refs": [
+    "qa-review-text/plan-pruebas-AGSVK-5604-20261117.md",
+    "qa-review-text/plan-pruebas-AGSVK-5609-20261123.md",
+    "qa-review-text/plan-pruebas-AGSVK-5612-20261202.md",
+    "qa-review-text/plan-pruebas-AGSVK-5615-20261118-1105.md",
+    "qa-review-text/plan-pruebas-AGSVK-5616-20261118-1313.md",
+    "qa-review-text/plan-pruebas-AGSVK-5623-20261113-1250.md",
+    "qa-review-text/plan-pruebas-AGSVK-5655-20261126.md",
+    "qa-review-text/plan-pruebas-AGSVK-5674-20261118.md",
+    "qa-review-text/plan-pruebas-AGSVK-5688-20261119.md",
+    "qa-review-text/plan-pruebas-AGSVK-5690-20261119-1727.md",
+    "qa-review-text/plan-pruebas-AGSVK-5698-20261123.md",
+    "qa-review-text/plan-pruebas-AGSVK-5702-20261201-1449.md",
+    "qa-review-text/plan-pruebas-AGSVK-5716-20261125.md",
+    "qa-review-text/plan-pruebas-AGSVK-5718-20261120-1132.md",
+    "qa-review-text/plan-pruebas-AGSVK-5722-20261123-1546.md",
+    "qa-review-text/plan-pruebas-AGSVK-5723-20261123.md",
+    "qa-review-text/plan-pruebas-AGSVK-5724-20261123.md",
+    "qa-review-text/plan-pruebas-AGSVK-5727-20261127.md",
+    "qa-review-text/plan-pruebas-AGSVK-5766-20261120-1035.md",
+    "qa-review-text/plan-pruebas-AGSVK-5793-20261124.md",
+    "qa-review-text/plan-pruebas-AGSVK-5860-20261204-1226.md",
+    "qa-review-text/resultados-AGSVK-5604-20261117.md",
+    "qa-review-text/resultados-AGSVK-5609-20261123.md",
+    "qa-review-text/resultados-AGSVK-5611-20261124.md",
+    "qa-review-text/resultados-AGSVK-5612-20261202.md",
+    "qa-review-text/resultados-AGSVK-5615-20261118.md",
+    "qa-review-text/resultados-AGSVK-5619-20261127.md",
+    "qa-review-text/resultados-AGSVK-5627-20261127.md",
+    "qa-review-text/resultados-AGSVK-5631-20261125.md",
+    "qa-review-text/resultados-AGSVK-5631-20261126.md",
+    "qa-review-text/resultados-AGSVK-5633-20261125.md",
+    "qa-review-text/resultados-AGSVK-5655-20261126.md",
+    "qa-review-text/resultados-AGSVK-5674-20261118.md",
+    "qa-review-text/resultados-AGSVK-5681-20261124.md",
+    "qa-review-text/resultados-AGSVK-5683-20261124.md",
+    "qa-review-text/resultados-AGSVK-5683-retest-20261125.md",
+    "qa-review-text/resultados-AGSVK-5688-20261119.md",
+    "qa-review-text/resultados-AGSVK-5688-retest-20261120.md",
+    "qa-review-text/resultados-AGSVK-5695-20261127.md",
+    "qa-review-text/resultados-AGSVK-5695-20261130.md",
+    "qa-review-text/resultados-AGSVK-5698-20261123.md",
+    "qa-review-text/resultados-AGSVK-5701-20261127.md",
+    "qa-review-text/resultados-AGSVK-5702-20261201.md",
+    "qa-review-text/resultados-AGSVK-5716-20261125.md",
+    "qa-review-text/resultados-AGSVK-5718-20261120.md",
+    "qa-review-text/resultados-AGSVK-5719-20261123.md",
+    "qa-review-text/resultados-AGSVK-5722-20261123.md",
+    "qa-review-text/resultados-AGSVK-5723-20261123.md",
+    "qa-review-text/resultados-AGSVK-5724-20261123.md",
+    "qa-review-text/resultados-AGSVK-5725-20261123.md",
+    "qa-review-text/resultados-AGSVK-5726-20261123.md",
+    "qa-review-text/resultados-AGSVK-5727-20261127.md",
+    "qa-review-text/resultados-AGSVK-5771-20261124.md",
+    "qa-review-text/resultados-AGSVK-5793-20261124.md",
+    "qa-review-text/resultados-AGSVK-5794-20261124.md",
+    "qa-review-text/resultados-AGSVK-5802-20261124.md",
+    "qa-review-text/resultados-AGSVK-5839-20261130.md",
+    "qa-review-text/resultados-AGSVK-5843-20261130.md",
+    "qa-review-text/resultados-AGSVK-5843-retest-20261201.md",
+    "qa-review-text/resultados-AGSVK-5843-retest2-20261201.md",
+    "qa-review-text/resultados-AGSVK-5844-20261127.md",
+    "qa-review-text/resultados-AGSVK-5856-20261201.md",
+    "qa-review-text/resultados-AGSVK-5857-20261201.md",
+    "qa-review-text/resultados-AGSVK-5859-20261204.md",
+    "qa-review-text/resultados-AGSVK-5860-20261204.md",
+    "qa-review-text/resultados-AGSVK-5861-20261204.md",
+    "qa-review-text/resultados-AGSVK-5872-20261203.md",
+    "qa-review-text/evidencia-AGSVK-5604/out-errores.txt",
+    "qa-review-text/evidencia-AGSVK-5604/out-principal.txt",
+    "qa-review-text/evidencia-AGSVK-5616/resultado-qa-20261118.md",
+    "qa-review-text/evidencia-AGSVK-5631/04-config_nest-logcat.txt",
+    "qa-review-text/evidencia-AGSVK-5739/resultados-AGSVK-5739-20261124.md",
+    "qa-review-text/evidencia-AGSVK-5740/resultados-AGSVK-5740-20261124.md",
+    "qa-review-text/evidencia-AGSVK-5824/respuesta-node-local-v2.txt",
+    "qa-review-text/evidencia-AGSVK-5824/respuesta-node-local.txt",
+    "qa-review-text/evidencia-AGSVK-5824/resultado-simulacion-v2.txt",
+    "qa-review-text/evidencia-AGSVK-5824/resultado-simulacion.txt",
+    "qa-review-text/evidencia-AGSVK-5833/resultados.md",
+    "qa-review-text/evidencia-AGSVK-5843/salida-local.txt",
+    "qa-review-text/evidencia-AGSVK-5843/retest-20261201b/salida-local.txt",
+    "qa-review-text/evidencia-AGSVK-5844/README.md",
+    "qa-review-text/evidencia-AGSVK-5854/act-932882.txt",
+    "qa-review-text/evidencia-AGSVK-5854/act-932882b.txt",
+    "qa-review-text/evidencia-AGSVK-5854/act-932883-antes.txt",
+    "qa-review-text/evidencia-AGSVK-5854/act-932883.txt",
+    "qa-review-text/evidencia-AGSVK-5854/create.txt",
+    "qa-review-text/evidencia-AGSVK-5854/err.txt",
+    "qa-review-text/evidencia-AGSVK-5854/nest-932883.txt",
+    "qa-review-text/evidencia-AGSVK-5854/tours.txt",
+    "qa-review-text/evidencia-AGSVK-5856/salida5856.txt",
+    "qa-review-text/evidencia-AGSVK-5859/jest-alta-cobro.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-BASE-alta.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-BASE.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-crm-MAIN.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-crm-PR.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-PR-alta.txt",
+    "qa-review-text/evidencia-AGSVK-5859/salida-PR.txt",
+    "qa-review-text/evidencia-AGSVK-5860/jest5860.txt",
+    "qa-review-text/evidencia-AGSVK-5860/mig-corrida1.txt",
+    "qa-review-text/evidencia-AGSVK-5860/mig-corrida2.txt",
+    "qa-review-text/evidencia-AGSVK-5860/salida5860.txt",
+    "qa-review-text/evidencia-AGSVK-5860/propuesta/observacion-jira.md",
+    "qa-review-text/evidencia-AGSVK-5861/barrido5861.txt",
+    "qa-review-text/evidencia-AGSVK-5861/jest-894.txt",
+    "qa-review-text/evidencia-AGSVK-5861/jest-testing.txt",
+    "qa-review-text/evidencia-AGSVK-5861/salida5861.txt"
+   ],
+   "sha256": "1e87b752bf7b4b518bcb84352ded5cea01deea44db58f2f0996ac00fb479e2a8"
+  },
+  {
+   "path": "inbox/pendientes-de-validacion/plataforma-automatizacion-web.md",
+   "id": "inbox-plataforma-automatizacion-web",
+   "title": "Automatización web de Vivook (selectores, gotchas y protocolos) — para absorber en 50-estrategias-prueba",
+   "category": "inbox",
+   "projects": [
+    "web-angular",
+    "legacy-php-mithril"
+   ],
+   "tags": [
+    "playwright",
+    "selectores",
+    "gotchas",
+    "kronos",
+    "automatizacion"
+   ],
+   "confidence": "historical",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-10-22",
+   "related": [
+    "plat-servicios-e-integraciones",
+    "plat-arquitectura-general"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/CLAUDE.md",
+    "repo-vivook-qa-docs/docs/vivook-login.md",
+    "repo-vivook-qa-docs/docs/vivook-comunicacion.md",
+    "repo-vivook-qa-docs/docs/vivook-tickets.md",
+    "repo-vivook-qa-docs/KRONOS.md"
+   ],
+   "sha256": "0ea5ec785c94b5544f8f041aa8c2f77c0484229c7c1c011b710a2c705a2b756f"
+  },
+  {
+   "path": "inbox/pendientes-de-validacion/plataforma-metodo-del-repo-qa.md",
+   "id": "inbox-plataforma-metodo-del-repo-qa",
+   "title": "Método para decidir si algo es bug (del repo Vivook-QA) — para contrastar con 00-reglas-qa",
+   "category": "inbox",
+   "tags": [
+    "metodo",
+    "criterios",
+    "paridad",
+    "reglas-qa"
+   ],
+   "confidence": "documented",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-10-22",
+   "related": [
+    "plat-arquitectura-general"
+   ],
+   "source_refs": [
+    "repo-vivook-qa-docs/CLAUDE.md"
+   ],
+   "sha256": "36df47fa8b10f21ff4f2be9a1248a7e5521141793c5aa301a15fcc5575276f8f"
+  },
+  {
+   "path": "inbox/pendientes-de-validacion/plataforma-preguntas-abiertas-producto.md",
+   "id": "inbox-plataforma-preguntas-abiertas-producto",
+   "title": "Preguntas abiertas para producto de la ingeniería de requerimientos (12/11/2026), por dominio",
+   "category": "inbox",
+   "tags": [
+    "preguntas-abiertas",
+    "producto",
+    "ingenieria-de-requerimientos",
+    "riesgos"
+   ],
+   "confidence": "pending-validation",
+   "status": "requires-validation",
+   "sensitivity": "internal",
+   "documented_at": "2026-11-12",
+   "related": [
+    "plat-arquitectura-general",
+    "plat-roles-y-permisos"
+   ],
+   "source_refs": [
+    "qa-review-text/Ingenieria de requerimientos/preguntas-abiertas.md"
+   ],
+   "sha256": "a7c55b745811cf9de83092e317d8f29155e12b0fdde385a77e806d6b9643a817"
+  }
+ ],
+ "indexes": {
+  "by_project": {
+   "aria": [
+    "plat-ambientes",
+    "proj-aria",
+    "dom-accesos",
+    "dom-asistente-aria",
+    "epic-agsvk-4607-aria-whatsapp-residentes",
+    "epic-agsvk-5628-aria-accesos",
+    "epic-registro-0000-5449",
+    "epic-registro-5600-9999",
+    "strat-api",
+    "strat-playwright-web-framework",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5600-9999"
+   ],
+   "backend-nest": [
+    "qa-regresion-y-legacy",
+    "plat-ambientes",
+    "plat-roles-y-permisos",
+    "plat-servicios-e-integraciones",
+    "proj-backend-nest",
+    "proj-backend-nest-local",
+    "proj-monato",
+    "dom-accesos",
+    "dom-accesos-nexpass",
+    "dom-condominios-estatus",
+    "dom-control-egresos",
+    "dom-control-egresos-importacion",
+    "dom-control-egresos-impresos",
+    "dom-control-ingresos",
+    "dom-cuentas-por-pagar",
+    "dom-facturacion-cfdi",
+    "dom-pagos",
+    "dom-pagos-spei-stp-monato",
+    "dom-panel-de-control",
+    "dom-residentes",
+    "dom-supervisor-recorridos",
+    "dom-tickets-incidencias",
+    "epic-agsvk-4458-control-egresos",
+    "epic-agsvk-4485-directorio",
+    "epic-agsvk-4491-pagos-masivos",
+    "epic-agsvk-4493-importaciones",
+    "epic-agsvk-4494-captura-pagos",
+    "epic-agsvk-5154-marketing-northstar",
+    "epic-agsvk-5283-monato",
+    "epic-agsvk-5628-aria-accesos",
+    "epic-agsvk-5657-nexpass",
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999",
+    "strat-api",
+    "strat-api-comparar-endpoints",
+    "strat-api-qa-local",
+    "strat-code-review",
+    "strat-manual-entregables",
+    "strat-mobile",
+    "strat-mobile-rama-metro",
+    "strat-playwright-web-framework",
+    "strat-playwright-web-gotchas",
+    "strat-playwright-web-protocolos",
+    "data-entornos-autorizados",
+    "data-fixtures-publicables",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999"
+   ],
+   "backend-node": [
+    "qa-regresion-y-legacy",
+    "plat-ambientes",
+    "plat-roles-y-permisos",
+    "plat-servicios-e-integraciones",
+    "proj-backend-nest-local",
+    "proj-backend-node",
+    "proj-marketing-seo",
+    "dom-accesos",
+    "dom-control-egresos",
+    "dom-control-ingresos",
+    "dom-facturacion-cfdi",
+    "dom-pagos",
+    "dom-panel-de-control",
+    "dom-residentes",
+    "dom-supervisor-recorridos",
+    "dom-tickets-incidencias",
+    "epic-agsvk-5154-marketing-northstar",
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999",
+    "strat-api",
+    "strat-api-comparar-endpoints",
+    "strat-api-qa-local",
+    "strat-code-review",
+    "strat-mobile",
+    "strat-mobile-rama-metro",
+    "strat-playwright-web-framework",
+    "strat-playwright-web-protocolos",
+    "data-entornos-autorizados",
+    "data-fixtures-publicables",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999"
+   ],
+   "crm": [
+    "plat-ambientes",
+    "proj-crm",
+    "proj-marketing-seo",
+    "proj-monato",
+    "dom-condominios-estatus",
+    "dom-pagos-spei-stp-monato",
+    "dom-prospectos-registro",
+    "epic-agsvk-5154-marketing-northstar",
+    "epic-agsvk-5283-monato",
+    "epic-agsvk-5531-verificacion-telefono",
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999",
+    "data-entornos-autorizados",
+    "data-fixtures-publicables",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999"
+   ],
+   "legacy-php-mithril": [
+    "qa-regresion-y-legacy",
+    "plat-ambientes",
+    "plat-roles-y-permisos",
+    "plat-servicios-e-integraciones",
+    "proj-backend-nest-local",
+    "proj-legacy-php-mithril",
+    "proj-monato",
+    "dom-control-egresos",
+    "dom-control-egresos-impresos",
+    "dom-control-ingresos",
+    "dom-cuentas-por-pagar",
+    "dom-facturacion-cfdi",
+    "dom-pagos",
+    "dom-pagos-spei-stp-monato",
+    "dom-panel-de-control",
+    "dom-residentes",
+    "dom-tickets-incidencias",
+    "epic-agsvk-4458-control-egresos",
+    "epic-agsvk-4485-directorio",
+    "epic-agsvk-4494-captura-pagos",
+    "epic-agsvk-5283-monato",
+    "epic-agsvk-5922-seo-northstar",
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999",
+    "strat-api-qa-local",
+    "strat-code-review",
+    "strat-playwright-web",
+    "strat-playwright-web-framework",
+    "strat-playwright-web-gotchas",
+    "strat-playwright-web-guias-usuario",
+    "strat-playwright-web-tecnicas-navegador",
+    "data-entornos-autorizados",
+    "data-fixtures-publicables",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999",
+    "inbox-plataforma-automatizacion-web"
+   ],
+   "marketing-seo": [
+    "proj-marketing-seo",
+    "dom-prospectos-registro",
+    "epic-agsvk-5154-marketing-northstar",
+    "epic-agsvk-5531-verificacion-telefono",
+    "epic-agsvk-5922-seo-northstar",
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999",
+    "strat-manual-entregables",
+    "strat-playwright-web",
+    "strat-playwright-web-tecnicas-navegador",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999"
+   ],
+   "mobile": [
+    "plat-ambientes",
+    "plat-roles-y-permisos",
+    "plat-servicios-e-integraciones",
+    "proj-backend-nest-local",
+    "proj-mobile",
+    "proj-mobile-emulador-y-builds",
+    "dom-accesos",
+    "dom-accesos-nexpass",
+    "dom-condominios-estatus",
+    "dom-residentes",
+    "dom-supervisor-recorridos",
+    "dom-tickets-incidencias",
+    "epic-agsvk-5628-aria-accesos",
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999",
+    "strat-api-qa-local",
+    "strat-code-review",
+    "strat-mobile",
+    "strat-mobile-rama-metro",
+    "data-entornos-autorizados",
+    "data-fixtures-publicables",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999"
+   ],
+   "monato": [
+    "proj-monato",
+    "dom-pagos-spei-stp-monato",
+    "epic-agsvk-5283-monato",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999",
+    "strat-api",
+    "strat-api-qa-local",
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999"
+   ],
+   "web-angular": [
+    "qa-regresion-y-legacy",
+    "plat-ambientes",
+    "plat-roles-y-permisos",
+    "plat-servicios-e-integraciones",
+    "proj-backend-nest-local",
+    "proj-marketing-seo",
+    "proj-monato",
+    "proj-web-angular",
+    "proj-web-angular-herramientas-navegador",
+    "dom-accesos",
+    "dom-accesos-nexpass",
+    "dom-condominios-estatus",
+    "dom-control-egresos",
+    "dom-control-egresos-importacion",
+    "dom-control-egresos-impresos",
+    "dom-control-ingresos",
+    "dom-cuentas-por-pagar",
+    "dom-facturacion-cfdi",
+    "dom-pagos",
+    "dom-pagos-spei-stp-monato",
+    "dom-panel-de-control",
+    "dom-prospectos-registro",
+    "dom-residentes",
+    "dom-supervisor-recorridos",
+    "dom-tickets-incidencias",
+    "epic-agsvk-4458-control-egresos",
+    "epic-agsvk-4485-directorio",
+    "epic-agsvk-4491-pagos-masivos",
+    "epic-agsvk-4493-importaciones",
+    "epic-agsvk-4494-captura-pagos",
+    "epic-agsvk-5154-marketing-northstar",
+    "epic-agsvk-5283-monato",
+    "epic-agsvk-5531-verificacion-telefono",
+    "epic-agsvk-5657-nexpass",
+    "epic-agsvk-5922-seo-northstar",
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999",
+    "strat-api-qa-local",
+    "strat-code-review",
+    "strat-manual-entregables",
+    "strat-playwright-web",
+    "strat-playwright-web-framework",
+    "strat-playwright-web-gotchas",
+    "strat-playwright-web-guias-usuario",
+    "strat-playwright-web-protocolos",
+    "strat-playwright-web-tecnicas-navegador",
+    "data-entornos-autorizados",
+    "data-fixtures-publicables",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999",
+    "inbox-plataforma-automatizacion-web"
+   ]
+  },
+  "by_domain": {
+   "accesos": [
+    "dom-accesos",
+    "dom-accesos-nexpass",
+    "epic-agsvk-5628-aria-accesos",
+    "epic-agsvk-5657-nexpass"
+   ],
+   "asistente-aria": [
+    "dom-asistente-aria",
+    "epic-agsvk-4607-aria-whatsapp-residentes"
+   ],
+   "condominios-estatus": [
+    "dom-condominios-estatus"
+   ],
+   "control-egresos": [
+    "dom-control-egresos",
+    "dom-control-egresos-importacion",
+    "dom-control-egresos-impresos",
+    "epic-agsvk-4458-control-egresos",
+    "epic-agsvk-4493-importaciones"
+   ],
+   "control-ingresos": [
+    "dom-control-ingresos"
+   ],
+   "cuentas-por-pagar": [
+    "dom-cuentas-por-pagar"
+   ],
+   "facturacion-cfdi": [
+    "dom-facturacion-cfdi"
+   ],
+   "pagos": [
+    "proj-monato",
+    "dom-pagos",
+    "dom-pagos-spei-stp-monato",
+    "epic-agsvk-4491-pagos-masivos",
+    "epic-agsvk-4494-captura-pagos",
+    "epic-agsvk-5283-monato"
+   ],
+   "panel-de-control": [
+    "dom-panel-de-control"
+   ],
+   "prospectos-registro": [
+    "dom-prospectos-registro",
+    "epic-agsvk-5531-verificacion-telefono"
+   ],
+   "residentes": [
+    "dom-residentes",
+    "epic-agsvk-4485-directorio"
+   ],
+   "supervisor-recorridos": [
+    "dom-supervisor-recorridos"
+   ],
+   "tickets-incidencias": [
+    "dom-tickets-incidencias"
+   ]
+  },
+  "by_tag": {
+   "accesos": [
+    "dom-accesos",
+    "epic-agsvk-5628-aria-accesos",
+    "inbox-historial-5600-9999"
+   ],
+   "adb": [
+    "proj-mobile-emulador-y-builds",
+    "strat-mobile"
+   ],
+   "adeudos": [
+    "dom-pagos"
+   ],
+   "adjuntos": [
+    "qa-evidencias-y-reportes"
+   ],
+   "ag-grid": [
+    "strat-playwright-web-gotchas"
+   ],
+   "agentes": [
+    "qa-preferencias-del-operador"
+   ],
+   "agsvk": [
+    "epic-registro-5600-9999"
+   ],
+   "agsvk-5154": [
+    "epic-agsvk-5154-marketing-northstar"
+   ],
+   "agsvk-5450-5599": [
+    "epic-registro-5450-5599",
+    "inbox-historial-5450-5599"
+   ],
+   "alcance": [
+    "qa-criterios-y-veredictos",
+    "qa-principios"
+   ],
+   "alertas": [
+    "dom-pagos-spei-stp-monato"
+   ],
+   "ambientes": [
+    "qa-flujo-de-qa",
+    "plat-ambientes"
+   ],
+   "analitica": [
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "android": [
+    "proj-mobile",
+    "proj-mobile-emulador-y-builds",
+    "strat-mobile"
+   ],
+   "angular": [
+    "qa-regresion-y-legacy",
+    "proj-web-angular",
+    "proj-web-angular-herramientas-navegador",
+    "epic-agsvk-4458-control-egresos",
+    "strat-playwright-web"
+   ],
+   "angular-local": [
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "angular-material": [
+    "strat-playwright-web-gotchas"
+   ],
+   "anticipados": [
+    "dom-control-ingresos",
+    "dom-pagos",
+    "epic-agsvk-4494-captura-pagos"
+   ],
+   "api": [
+    "strat-api"
+   ],
+   "api-nst": [
+    "proj-backend-nest",
+    "proj-mobile"
+   ],
+   "api-test": [
+    "proj-backend-nest"
+   ],
+   "api-vvk": [
+    "proj-backend-node"
+   ],
+   "apis": [
+    "plat-servicios-e-integraciones"
+   ],
+   "apk": [
+    "proj-mobile"
+   ],
+   "app": [
+    "dom-supervisor-recorridos"
+   ],
+   "aprobacion": [
+    "dom-cuentas-por-pagar"
+   ],
+   "aria": [
+    "proj-aria",
+    "dom-asistente-aria",
+    "epic-agsvk-4607-aria-whatsapp-residentes",
+    "epic-agsvk-5628-aria-accesos"
+   ],
+   "arnes-local": [
+    "proj-monato"
+   ],
+   "arquitectura": [
+    "plat-arquitectura-general",
+    "meta-architecture"
+   ],
+   "atribucion": [
+    "epic-agsvk-5154-marketing-northstar"
+   ],
+   "auto-qa": [
+    "meta-auto-qa-integration"
+   ],
+   "automatizacion": [
+    "inbox-plataforma-automatizacion-web"
+   ],
+   "autorizacion": [
+    "dom-accesos",
+    "epic-agsvk-5628-aria-accesos",
+    "data-entornos-autorizados"
+   ],
+   "autorregistro": [
+    "dom-residentes",
+    "inbox-historial-0000-5449"
+   ],
+   "aviso-de-cobro": [
+    "dom-pagos"
+   ],
+   "backends": [
+    "plat-ambientes",
+    "plat-arquitectura-general"
+   ],
+   "base-de-datos": [
+    "plat-ambientes"
+   ],
+   "bitacora": [
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999"
+   ],
+   "bloqueo-escrituras": [
+    "strat-api-qa-local"
+   ],
+   "bola-de-nieve": [
+    "strat-playwright-web-protocolos"
+   ],
+   "bug-vs-esperado": [
+    "qa-principios"
+   ],
+   "calibracion": [
+    "strat-manual-plan"
+   ],
+   "cancelacion": [
+    "dom-facturacion-cfdi"
+   ],
+   "capas": [
+    "meta-architecture"
+   ],
+   "capturas": [
+    "strat-playwright-web-guias-usuario"
+   ],
+   "casos": [
+    "strat-manual-plan"
+   ],
+   "cep": [
+    "dom-pagos-spei-stp-monato",
+    "epic-agsvk-5283-monato"
+   ],
+   "cfdi": [
+    "plat-servicios-e-integraciones",
+    "dom-facturacion-cfdi",
+    "inbox-historial-0000-5449"
+   ],
+   "cheques": [
+    "dom-control-egresos-impresos"
+   ],
+   "ci": [
+    "strat-playwright-web-framework"
+   ],
+   "clabe": [
+    "dom-pagos-spei-stp-monato",
+    "epic-agsvk-5283-monato"
+   ],
+   "cobertura": [
+    "qa-principios"
+   ],
+   "code-review": [
+    "strat-code-review"
+   ],
+   "codificacion": [
+    "dom-control-egresos-importacion"
+   ],
+   "comandos": [
+    "strat-playwright-web-framework"
+   ],
+   "comentarios": [
+    "qa-evidencias-y-reportes"
+   ],
+   "comunicacion": [
+    "strat-playwright-web-gotchas"
+   ],
+   "condo-status": [
+    "plat-glosario",
+    "plat-roles-y-permisos"
+   ],
+   "condoid": [
+    "dom-panel-de-control"
+   ],
+   "condominio": [
+    "dom-condominios-estatus"
+   ],
+   "condominios-de-prueba": [
+    "data-entornos-autorizados"
+   ],
+   "confianza": [
+    "meta-conventions"
+   ],
+   "configuracion": [
+    "dom-panel-de-control"
+   ],
+   "consumidores": [
+    "strat-code-review"
+   ],
+   "contabilidad": [
+    "dom-control-egresos"
+   ],
+   "contrato": [
+    "strat-api",
+    "strat-api-comparar-endpoints",
+    "meta-auto-qa-integration"
+   ],
+   "contribucion": [
+    "meta-contributing"
+   ],
+   "convenciones": [
+    "strat-playwright-web-framework",
+    "data-fixtures-publicables",
+    "meta-conventions"
+   ],
+   "correos": [
+    "qa-criterios-y-veredictos",
+    "strat-manual-entregables"
+   ],
+   "criterios": [
+    "inbox-plataforma-metodo-del-repo-qa"
+   ],
+   "crm": [
+    "proj-crm",
+    "dom-condominios-estatus",
+    "epic-agsvk-5154-marketing-northstar",
+    "inbox-historial-0000-5449"
+   ],
+   "crm3": [
+    "proj-crm"
+   ],
+   "cron": [
+    "dom-cuentas-por-pagar"
+   ],
+   "csv": [
+    "dom-control-egresos-importacion",
+    "epic-agsvk-4493-importaciones",
+    "strat-manual-entregables"
+   ],
+   "curl": [
+    "strat-api",
+    "strat-api-comparar-endpoints"
+   ],
+   "customer-type": [
+    "epic-agsvk-5154-marketing-northstar"
+   ],
+   "cxp": [
+    "dom-control-egresos-importacion",
+    "dom-control-egresos-impresos",
+    "dom-cuentas-por-pagar",
+    "epic-agsvk-4458-control-egresos"
+   ],
+   "datos-de-prueba": [
+    "qa-seguridad-y-restricciones"
+   ],
+   "datos-qa": [
+    "data-entornos-autorizados",
+    "data-fixtures-publicables"
+   ],
+   "demo": [
+    "proj-marketing-seo",
+    "dom-prospectos-registro",
+    "epic-agsvk-5154-marketing-northstar"
+   ],
+   "descargas": [
+    "proj-web-angular-herramientas-navegador"
+   ],
+   "diff": [
+    "strat-code-review"
+   ],
+   "directorio": [
+    "dom-residentes",
+    "epic-agsvk-4485-directorio"
+   ],
+   "diseno": [
+    "meta-architecture"
+   ],
+   "doble-timbrado": [
+    "inbox-historial-0000-5449"
+   ],
+   "documentacion": [
+    "strat-playwright-web-guias-usuario"
+   ],
+   "e2e": [
+    "proj-backend-nest",
+    "proj-backend-nest-local",
+    "strat-api-qa-local",
+    "strat-playwright-web"
+   ],
+   "edicion-masiva": [
+    "epic-agsvk-4485-directorio"
+   ],
+   "egresos": [
+    "dom-control-egresos",
+    "dom-control-egresos-importacion",
+    "dom-control-egresos-impresos",
+    "dom-cuentas-por-pagar",
+    "epic-agsvk-4458-control-egresos",
+    "inbox-historial-5600-9999"
+   ],
+   "emulador": [
+    "proj-mobile",
+    "proj-mobile-emulador-y-builds",
+    "strat-mobile",
+    "strat-mobile-rama-metro"
+   ],
+   "emuladores": [
+    "data-fixtures-publicables"
+   ],
+   "endpoints": [
+    "plat-servicios-e-integraciones"
+   ],
+   "estado-de-cuenta": [
+    "dom-pagos"
+   ],
+   "estados-jira": [
+    "qa-flujo-de-qa"
+   ],
+   "estatus": [
+    "dom-condominios-estatus"
+   ],
+   "estrategia": [
+    "strat-api",
+    "strat-code-review",
+    "strat-manual",
+    "strat-mobile",
+    "strat-playwright-web"
+   ],
+   "evals": [
+    "proj-aria",
+    "dom-asistente-aria"
+   ],
+   "evidencia": [
+    "qa-evidencias-y-reportes",
+    "strat-manual"
+   ],
+   "excel": [
+    "proj-web-angular-herramientas-navegador",
+    "dom-control-egresos-impresos",
+    "strat-manual-entregables",
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "exportables": [
+    "dom-control-egresos-impresos",
+    "dom-control-ingresos"
+   ],
+   "express": [
+    "proj-backend-node"
+   ],
+   "facelift": [
+    "plat-glosario"
+   ],
+   "facturacion": [
+    "dom-facturacion-cfdi"
+   ],
+   "fecha-de-cierre": [
+    "dom-control-egresos"
+   ],
+   "fincore": [
+    "proj-monato"
+   ],
+   "firebase-analytics": [
+    "proj-mobile",
+    "strat-mobile"
+   ],
+   "fixtures": [
+    "data-fixtures-publicables"
+   ],
+   "flujo": [
+    "qa-flujo-de-qa"
+   ],
+   "formularios": [
+    "proj-marketing-seo"
+   ],
+   "fotos": [
+    "dom-supervisor-recorridos"
+   ],
+   "framework": [
+    "strat-playwright-web-framework"
+   ],
+   "ftp": [
+    "proj-crm"
+   ],
+   "ga4": [
+    "proj-marketing-seo",
+    "epic-agsvk-5154-marketing-northstar"
+   ],
+   "gh": [
+    "strat-api-comparar-endpoints",
+    "strat-code-review"
+   ],
+   "glosario": [
+    "plat-glosario"
+   ],
+   "gocheck": [
+    "dom-accesos-nexpass"
+   ],
+   "godin": [
+    "strat-playwright-web-protocolos"
+   ],
+   "google-ads": [
+    "proj-marketing-seo"
+   ],
+   "gotchas": [
+    "inbox-plataforma-automatizacion-web"
+   ],
+   "gradle": [
+    "proj-mobile-emulador-y-builds",
+    "strat-mobile-rama-metro"
+   ],
+   "guards": [
+    "dom-panel-de-control"
+   ],
+   "guias-usuario": [
+    "strat-playwright-web-guias-usuario"
+   ],
+   "hallazgos": [
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa"
+   ],
+   "hikvision": [
+    "dom-accesos-nexpass",
+    "epic-agsvk-5657-nexpass"
+   ],
+   "historial": [
+    "epic-registro-0000-5449",
+    "epic-registro-5600-9999",
+    "inbox-historial-0000-5449",
+    "inbox-historial-5600-9999"
+   ],
+   "historial-qa": [
+    "epic-registro-5450-5599",
+    "inbox-historial-5450-5599"
+   ],
+   "htaccess": [
+    "epic-agsvk-5922-seo-northstar"
+   ],
+   "html": [
+    "strat-playwright-web-guias-usuario"
+   ],
+   "identificacion": [
+    "dom-asistente-aria"
+   ],
+   "idioma": [
+    "qa-preferencias-del-operador"
+   ],
+   "ids": [
+    "data-fixtures-publicables"
+   ],
+   "iframe": [
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "importacion": [
+    "dom-control-egresos-importacion",
+    "dom-residentes",
+    "epic-agsvk-4493-importaciones"
+   ],
+   "indexacion": [
+    "epic-agsvk-5922-seo-northstar",
+    "strat-manual-entregables"
+   ],
+   "ingenieria-de-requerimientos": [
+    "inbox-plataforma-preguntas-abiertas-producto"
+   ],
+   "ingresos": [
+    "dom-control-ingresos"
+   ],
+   "instalacion": [
+    "meta-portability"
+   ],
+   "integracion": [
+    "meta-auto-qa-integration"
+   ],
+   "integraciones": [
+    "plat-servicios-e-integraciones"
+   ],
+   "iptables": [
+    "proj-mobile-emulador-y-builds",
+    "strat-mobile-rama-metro"
+   ],
+   "jest": [
+    "proj-backend-nest"
+   ],
+   "jira": [
+    "qa-evidencias-y-reportes",
+    "qa-flujo-de-qa",
+    "plat-servicios-e-integraciones",
+    "strat-manual",
+    "strat-manual-plan"
+   ],
+   "juego-de-gemelas": [
+    "strat-playwright-web-protocolos"
+   ],
+   "jwt": [
+    "plat-roles-y-permisos",
+    "proj-backend-nest",
+    "strat-api"
+   ],
+   "kanban": [
+    "dom-tickets-incidencias"
+   ],
+   "kronos": [
+    "strat-playwright-web-protocolos",
+    "inbox-plataforma-automatizacion-web"
+   ],
+   "leads": [
+    "dom-prospectos-registro"
+   ],
+   "lee-escribe": [
+    "strat-manual-plan"
+   ],
+   "legacy": [
+    "qa-regresion-y-legacy",
+    "plat-arquitectura-general",
+    "proj-backend-node",
+    "proj-crm",
+    "proj-legacy-php-mithril"
+   ],
+   "legacy-vs-nuevo": [
+    "inbox-historial-0000-5449"
+   ],
+   "limpieza": [
+    "data-fixtures-publicables"
+   ],
+   "llm": [
+    "proj-aria",
+    "dom-asistente-aria"
+   ],
+   "local": [
+    "proj-backend-nest-local",
+    "strat-api-qa-local"
+   ],
+   "logcat": [
+    "strat-mobile"
+   ],
+   "login": [
+    "plat-roles-y-permisos",
+    "dom-condominios-estatus",
+    "strat-playwright-web-gotchas"
+   ],
+   "mailgun": [
+    "strat-api-qa-local"
+   ],
+   "mailgun-falso": [
+    "proj-backend-nest-local"
+   ],
+   "manual": [
+    "strat-manual"
+   ],
+   "mapa-de-modulos": [
+    "plat-arquitectura-general"
+   ],
+   "mapa-plataforma": [
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa"
+   ],
+   "mariadb": [
+    "proj-backend-nest-local",
+    "proj-monato",
+    "strat-api-qa-local"
+   ],
+   "marketing": [
+    "inbox-historial-0000-5449"
+   ],
+   "marketing-northstar": [
+    "epic-registro-0000-5449"
+   ],
+   "mastra": [
+    "proj-aria"
+   ],
+   "maullido-feroz": [
+    "strat-playwright-web-protocolos"
+   ],
+   "metadatos": [
+    "meta-conventions"
+   ],
+   "metodo": [
+    "qa-principios",
+    "inbox-plataforma-metodo-del-repo-qa"
+   ],
+   "metro": [
+    "proj-mobile-emulador-y-builds",
+    "strat-mobile-rama-metro"
+   ],
+   "migracion": [
+    "qa-regresion-y-legacy",
+    "plat-arquitectura-general",
+    "proj-backend-nest",
+    "dom-control-egresos",
+    "dom-control-ingresos",
+    "epic-agsvk-4458-control-egresos",
+    "epic-agsvk-4491-pagos-masivos",
+    "epic-agsvk-4493-importaciones",
+    "epic-agsvk-4494-captura-pagos",
+    "strat-api-comparar-endpoints",
+    "meta-brief-migracion",
+    "meta-migration-report",
+    "meta-source-inventory",
+    "meta-source-to-knowledge-map",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa"
+   ],
+   "migration-tracker": [
+    "strat-api-comparar-endpoints"
+   ],
+   "mithril": [
+    "proj-legacy-php-mithril",
+    "strat-playwright-web"
+   ],
+   "mobile": [
+    "strat-mobile",
+    "strat-mobile-rama-metro"
+   ],
+   "monato": [
+    "proj-monato",
+    "dom-pagos-spei-stp-monato",
+    "epic-agsvk-5283-monato",
+    "epic-registro-5600-9999",
+    "strat-api-qa-local",
+    "inbox-historial-5600-9999"
+   ],
+   "navegador": [
+    "proj-web-angular-herramientas-navegador",
+    "strat-playwright-web",
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "nemesis": [
+    "strat-playwright-web-protocolos"
+   ],
+   "nest": [
+    "proj-backend-nest",
+    "epic-agsvk-4458-control-egresos",
+    "strat-api",
+    "strat-api-comparar-endpoints",
+    "strat-api-qa-local"
+   ],
+   "nest-monato": [
+    "proj-monato"
+   ],
+   "nexpass": [
+    "dom-accesos-nexpass",
+    "epic-agsvk-5657-nexpass",
+    "epic-registro-5600-9999",
+    "inbox-historial-5600-9999"
+   ],
+   "node": [
+    "proj-backend-node",
+    "strat-api",
+    "strat-api-comparar-endpoints",
+    "strat-api-qa-local"
+   ],
+   "northstar": [
+    "epic-agsvk-5922-seo-northstar"
+   ],
+   "notificaciones": [
+    "qa-preferencias-del-operador",
+    "qa-seguridad-y-restricciones",
+    "dom-accesos"
+   ],
+   "notion": [
+    "plat-servicios-e-integraciones"
+   ],
+   "observaciones": [
+    "qa-criterios-y-veredictos"
+   ],
+   "onboarding": [
+    "inbox-historial-0000-5449"
+   ],
+   "operaciones-prohibidas": [
+    "qa-seguridad-y-restricciones"
+   ],
+   "operador": [
+    "qa-preferencias-del-operador"
+   ],
+   "otp": [
+    "proj-marketing-seo",
+    "dom-prospectos-registro",
+    "epic-agsvk-5531-verificacion-telefono",
+    "epic-registro-5600-9999",
+    "inbox-historial-5600-9999"
+   ],
+   "pagos": [
+    "dom-control-egresos-importacion",
+    "dom-pagos",
+    "epic-agsvk-4494-captura-pagos",
+    "epic-registro-5600-9999",
+    "inbox-historial-5600-9999"
+   ],
+   "pagos-a-proveedores": [
+    "dom-cuentas-por-pagar"
+   ],
+   "pagos-masivos": [
+    "dom-pagos",
+    "epic-agsvk-4491-pagos-masivos"
+   ],
+   "panel-admin": [
+    "dom-panel-de-control"
+   ],
+   "panel-staff": [
+    "proj-aria"
+   ],
+   "paqueteria": [
+    "dom-accesos"
+   ],
+   "paridad": [
+    "qa-regresion-y-legacy",
+    "proj-backend-node",
+    "proj-legacy-php-mithril",
+    "strat-api",
+    "strat-api-comparar-endpoints",
+    "strat-code-review",
+    "inbox-plataforma-metodo-del-repo-qa"
+   ],
+   "pases": [
+    "dom-accesos",
+    "dom-accesos-nexpass"
+   ],
+   "pdf": [
+    "dom-control-egresos-impresos"
+   ],
+   "pendiente": [
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa"
+   ],
+   "pendiente-de-validacion": [
+    "inbox-historial-5450-5599",
+    "inbox-historial-5600-9999"
+   ],
+   "permisos": [
+    "plat-roles-y-permisos",
+    "dom-control-egresos",
+    "dom-control-ingresos",
+    "dom-residentes",
+    "epic-agsvk-4485-directorio",
+    "epic-agsvk-4493-importaciones",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa"
+   ],
+   "personal": [
+    "dom-tickets-incidencias"
+   ],
+   "php": [
+    "proj-legacy-php-mithril"
+   ],
+   "piloto": [
+    "epic-agsvk-5628-aria-accesos"
+   ],
+   "pixel": [
+    "proj-marketing-seo",
+    "epic-agsvk-5154-marketing-northstar"
+   ],
+   "plan-de-pruebas": [
+    "qa-flujo-de-qa",
+    "strat-manual",
+    "strat-manual-plan"
+   ],
+   "plantilla": [
+    "strat-manual-plan"
+   ],
+   "plantillas": [
+    "epic-agsvk-4491-pagos-masivos"
+   ],
+   "play-beta": [
+    "proj-mobile-emulador-y-builds",
+    "strat-mobile"
+   ],
+   "playwright": [
+    "strat-playwright-web",
+    "strat-playwright-web-framework",
+    "strat-playwright-web-gotchas",
+    "strat-playwright-web-guias-usuario",
+    "inbox-plataforma-automatizacion-web"
+   ],
+   "poliza": [
+    "dom-control-egresos-impresos"
+   ],
+   "portabilidad": [
+    "meta-portability"
+   ],
+   "posthog": [
+    "plat-servicios-e-integraciones",
+    "proj-web-angular-herramientas-navegador",
+    "dom-tickets-incidencias",
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "pr": [
+    "strat-code-review"
+   ],
+   "pr-smoke": [
+    "strat-playwright-web-framework"
+   ],
+   "precarga": [
+    "proj-backend-nest-local",
+    "strat-api-qa-local"
+   ],
+   "preferencias": [
+    "qa-preferencias-del-operador"
+   ],
+   "preguntas-abiertas": [
+    "inbox-plataforma-preguntas-abiertas-producto"
+   ],
+   "principios": [
+    "qa-principios"
+   ],
+   "prioridad": [
+    "qa-criterios-y-veredictos"
+   ],
+   "proceso": [
+    "meta-brief-migracion"
+   ],
+   "produccion": [
+    "qa-seguridad-y-restricciones",
+    "plat-ambientes",
+    "proj-aria",
+    "proj-crm",
+    "data-entornos-autorizados"
+   ],
+   "producto": [
+    "inbox-plataforma-preguntas-abiertas-producto"
+   ],
+   "prospectos": [
+    "dom-prospectos-registro",
+    "epic-agsvk-5531-verificacion-telefono"
+   ],
+   "protocolos": [
+    "strat-playwright-web-protocolos"
+   ],
+   "proveedores": [
+    "dom-control-egresos"
+   ],
+   "proxy": [
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "proxy-local": [
+    "proj-web-angular"
+   ],
+   "puertas": [
+    "dom-accesos-nexpass",
+    "epic-agsvk-5657-nexpass"
+   ],
+   "quill": [
+    "strat-playwright-web-gotchas"
+   ],
+   "ramas": [
+    "qa-flujo-de-qa"
+   ],
+   "react-native": [
+    "proj-mobile",
+    "strat-mobile",
+    "strat-mobile-rama-metro"
+   ],
+   "recaptcha": [
+    "dom-prospectos-registro",
+    "epic-agsvk-5531-verificacion-telefono"
+   ],
+   "recorridos": [
+    "dom-supervisor-recorridos"
+   ],
+   "recurrentes": [
+    "dom-cuentas-por-pagar"
+   ],
+   "redirecciones": [
+    "epic-agsvk-5922-seo-northstar",
+    "strat-manual-entregables"
+   ],
+   "registro": [
+    "dom-prospectos-registro",
+    "epic-registro-0000-5449",
+    "epic-registro-5450-5599",
+    "epic-registro-5600-9999"
+   ],
+   "reglas": [
+    "inbox-historial-5450-5599"
+   ],
+   "reglas-qa": [
+    "inbox-plataforma-metodo-del-repo-qa"
+   ],
+   "regresion": [
+    "qa-regresion-y-legacy"
+   ],
+   "reporte": [
+    "meta-migration-report"
+   ],
+   "reportes": [
+    "qa-evidencias-y-reportes",
+    "dom-panel-de-control"
+   ],
+   "repos": [
+    "plat-arquitectura-general"
+   ],
+   "reproducibilidad": [
+    "meta-auto-qa-integration"
+   ],
+   "residentes": [
+    "dom-asistente-aria",
+    "dom-residentes",
+    "epic-agsvk-4607-aria-whatsapp-residentes"
+   ],
+   "respaldo": [
+    "meta-portability"
+   ],
+   "responsive": [
+    "proj-web-angular-herramientas-navegador",
+    "strat-manual-entregables",
+    "strat-playwright-web-tecnicas-navegador"
+   ],
+   "restricciones": [
+    "data-entornos-autorizados"
+   ],
+   "retransferencias": [
+    "dom-pagos-spei-stp-monato",
+    "epic-agsvk-5283-monato"
+   ],
+   "revision-humana": [
+    "qa-criterios-y-veredictos",
+    "strat-manual",
+    "strat-manual-entregables"
+   ],
+   "rfid": [
+    "dom-accesos-nexpass"
+   ],
+   "riesgo-produccion": [
+    "dom-facturacion-cfdi"
+   ],
+   "riesgos": [
+    "plat-ambientes",
+    "inbox-plataforma-preguntas-abiertas-producto"
+   ],
+   "roles": [
+    "plat-roles-y-permisos",
+    "dom-tickets-incidencias"
+   ],
+   "root": [
+    "proj-mobile-emulador-y-builds",
+    "strat-mobile-rama-metro"
+   ],
+   "rutas": [
+    "proj-web-angular"
+   ],
+   "s3": [
+    "plat-servicios-e-integraciones"
+   ],
+   "saldo-a-favor": [
+    "dom-pagos"
+   ],
+   "sat": [
+    "dom-facturacion-cfdi"
+   ],
+   "secretos": [
+    "qa-seguridad-y-restricciones",
+    "meta-contributing"
+   ],
+   "seguridad": [
+    "qa-seguridad-y-restricciones",
+    "plat-roles-y-permisos",
+    "dom-panel-de-control",
+    "dom-tickets-incidencias",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+    "inbox-historial-5600-9999"
+   ],
+   "selectores": [
+    "strat-playwright-web-gotchas",
+    "inbox-plataforma-automatizacion-web"
+   ],
+   "seo": [
+    "proj-marketing-seo",
+    "epic-agsvk-5922-seo-northstar",
+    "strat-manual-entregables",
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa"
+   ],
+   "sesion": [
+    "plat-roles-y-permisos",
+    "proj-web-angular"
+   ],
+   "sin-ambiente-test": [
+    "proj-backend-node",
+    "proj-crm",
+    "proj-legacy-php-mithril"
+   ],
+   "sin-escrituras": [
+    "proj-backend-nest-local"
+   ],
+   "skills": [
+    "meta-portability"
+   ],
+   "soporte": [
+    "qa-preferencias-del-operador"
+   ],
+   "spei": [
+    "proj-monato",
+    "dom-pagos-spei-stp-monato",
+    "epic-agsvk-5283-monato"
+   ],
+   "stp": [
+    "plat-servicios-e-integraciones",
+    "dom-pagos-spei-stp-monato",
+    "epic-agsvk-5283-monato"
+   ],
+   "stripe": [
+    "plat-servicios-e-integraciones"
+   ],
+   "subscribe-date": [
+    "epic-agsvk-5154-marketing-northstar"
+   ],
+   "subsecciones": [
+    "dom-accesos-nexpass",
+    "epic-agsvk-5657-nexpass"
+   ],
+   "supabase": [
+    "strat-playwright-web-protocolos"
+   ],
+   "superficies": [
+    "plat-arquitectura-general"
+   ],
+   "supervisor": [
+    "dom-supervisor-recorridos"
+   ],
+   "suscripcion": [
+    "dom-condominios-estatus"
+   ],
+   "swagger": [
+    "plat-servicios-e-integraciones"
+   ],
+   "syscom": [
+    "plat-servicios-e-integraciones",
+    "dom-accesos-nexpass",
+    "epic-agsvk-5657-nexpass"
+   ],
+   "tablas": [
+    "qa-evidencias-y-reportes"
+   ],
+   "tareas": [
+    "dom-supervisor-recorridos",
+    "dom-tickets-incidencias"
+   ],
+   "terceros": [
+    "dom-control-ingresos",
+    "dom-pagos",
+    "epic-agsvk-4494-captura-pagos"
+   ],
+   "terminos": [
+    "plat-glosario"
+   ],
+   "test": [
+    "plat-ambientes"
+   ],
+   "test-plan": [
+    "strat-code-review"
+   ],
+   "test-vivook": [
+    "proj-web-angular"
+   ],
+   "tickets": [
+    "dom-tickets-incidencias",
+    "epic-registro-0000-5449",
+    "strat-playwright-web-gotchas"
+   ],
+   "timbrado": [
+    "dom-facturacion-cfdi"
+   ],
+   "tinymce": [
+    "strat-playwright-web-gotchas"
+   ],
+   "tipo-de-ticket": [
+    "qa-criterios-y-veredictos"
+   ],
+   "token-servicio": [
+    "proj-monato"
+   ],
+   "tokens": [
+    "data-fixtures-publicables"
+   ],
+   "tracking": [
+    "proj-marketing-seo"
+   ],
+   "trampas": [
+    "inbox-historial-5450-5599"
+   ],
+   "urls": [
+    "inbox-estrategias-hallazgos-y-mapa-vivook-qa"
+   ],
+   "usuarios": [
+    "dom-residentes"
+   ],
+   "utm": [
+    "epic-agsvk-5154-marketing-northstar"
+   ],
+   "validacion": [
+    "meta-contributing"
+   ],
+   "veredicto": [
+    "qa-criterios-y-veredictos"
+   ],
+   "vigilante": [
+    "dom-accesos"
+   ],
+   "visitas": [
+    "dom-accesos"
+   ],
+   "viviendas": [
+    "dom-residentes"
+   ],
+   "vivook-qa": [
+    "strat-playwright-web-framework"
+   ],
+   "vivook-web": [
+    "proj-marketing-seo"
+   ],
+   "web": [
+    "strat-playwright-web"
+   ],
+   "webapp": [
+    "proj-web-angular"
+   ],
+   "webhooks": [
+    "dom-pagos-spei-stp-monato"
+   ],
+   "whatsapp": [
+    "proj-aria",
+    "dom-accesos",
+    "dom-asistente-aria",
+    "dom-prospectos-registro",
+    "epic-agsvk-4607-aria-whatsapp-residentes",
+    "epic-agsvk-5531-verificacion-telefono",
+    "epic-agsvk-5628-aria-accesos"
+   ],
+   "worktree": [
+    "strat-mobile-rama-metro"
+   ],
+   "xhr": [
+    "proj-web-angular-herramientas-navegador",
+    "strat-playwright-web-tecnicas-navegador"
+   ]
+  },
+  "by_repository": {
+   "crm-angular": [
+    "proj-crm"
+   ],
+   "crm-nest": [
+    "proj-crm"
+   ],
+   "mobile-canvas": [
+    "proj-mobile"
+   ],
+   "testrn79": [
+    "proj-mobile"
+   ],
+   "vivook-agents": [
+    "proj-aria"
+   ],
+   "vivook-angular": [
+    "proj-web-angular"
+   ],
+   "vivook-mas": [
+    "proj-legacy-php-mithril"
+   ],
+   "vivook-nest-api": [
+    "proj-backend-nest"
+   ],
+   "vivook-php": [
+    "proj-legacy-php-mithril"
+   ],
+   "vivook-web": [
+    "proj-marketing-seo"
+   ],
+   "vivook-whatsapp": [
+    "proj-aria"
+   ],
+   "vivook2020-node": [
+    "proj-backend-node"
+   ]
+  }
+ },
+ "relations": [
+  {
+   "from": "qa-criterios-y-veredictos",
+   "to": "qa-principios"
+  },
+  {
+   "from": "qa-criterios-y-veredictos",
+   "to": "qa-regresion-y-legacy"
+  },
+  {
+   "from": "qa-criterios-y-veredictos",
+   "to": "qa-evidencias-y-reportes"
+  },
+  {
+   "from": "qa-criterios-y-veredictos",
+   "to": "qa-flujo-de-qa"
+  },
+  {
+   "from": "qa-evidencias-y-reportes",
+   "to": "qa-criterios-y-veredictos"
+  },
+  {
+   "from": "qa-evidencias-y-reportes",
+   "to": "qa-flujo-de-qa"
+  },
+  {
+   "from": "qa-evidencias-y-reportes",
+   "to": "qa-preferencias-del-operador"
+  },
+  {
+   "from": "qa-flujo-de-qa",
+   "to": "qa-principios"
+  },
+  {
+   "from": "qa-flujo-de-qa",
+   "to": "qa-criterios-y-veredictos"
+  },
+  {
+   "from": "qa-flujo-de-qa",
+   "to": "qa-evidencias-y-reportes"
+  },
+  {
+   "from": "qa-flujo-de-qa",
+   "to": "qa-preferencias-del-operador"
+  },
+  {
+   "from": "qa-preferencias-del-operador",
+   "to": "qa-flujo-de-qa"
+  },
+  {
+   "from": "qa-preferencias-del-operador",
+   "to": "qa-seguridad-y-restricciones"
+  },
+  {
+   "from": "qa-preferencias-del-operador",
+   "to": "qa-evidencias-y-reportes"
+  },
+  {
+   "from": "qa-principios",
+   "to": "qa-criterios-y-veredictos"
+  },
+  {
+   "from": "qa-principios",
+   "to": "qa-regresion-y-legacy"
+  },
+  {
+   "from": "qa-principios",
+   "to": "qa-seguridad-y-restricciones"
+  },
+  {
+   "from": "qa-principios",
+   "to": "qa-flujo-de-qa"
+  },
+  {
+   "from": "qa-principios",
+   "to": "qa-evidencias-y-reportes"
+  },
+  {
+   "from": "qa-regresion-y-legacy",
+   "to": "qa-principios"
+  },
+  {
+   "from": "qa-regresion-y-legacy",
+   "to": "qa-criterios-y-veredictos"
+  },
+  {
+   "from": "qa-seguridad-y-restricciones",
+   "to": "qa-principios"
+  },
+  {
+   "from": "qa-seguridad-y-restricciones",
+   "to": "qa-flujo-de-qa"
+  },
+  {
+   "from": "qa-seguridad-y-restricciones",
+   "to": "qa-preferencias-del-operador"
+  },
+  {
+   "from": "qa-seguridad-y-restricciones",
+   "to": "qa-criterios-y-veredictos"
+  },
+  {
+   "from": "plat-ambientes",
+   "to": "plat-arquitectura-general"
+  },
+  {
+   "from": "plat-ambientes",
+   "to": "plat-servicios-e-integraciones"
+  },
+  {
+   "from": "plat-ambientes",
+   "to": "data-entornos-autorizados"
+  },
+  {
+   "from": "plat-ambientes",
+   "to": "data-fixtures-publicables"
+  },
+  {
+   "from": "plat-arquitectura-general",
+   "to": "plat-ambientes"
+  },
+  {
+   "from": "plat-arquitectura-general",
+   "to": "plat-servicios-e-integraciones"
+  },
+  {
+   "from": "plat-arquitectura-general",
+   "to": "plat-roles-y-permisos"
+  },
+  {
+   "from": "plat-arquitectura-general",
+   "to": "plat-glosario"
+  },
+  {
+   "from": "plat-glosario",
+   "to": "plat-arquitectura-general"
+  },
+  {
+   "from": "plat-glosario",
+   "to": "plat-ambientes"
+  },
+  {
+   "from": "plat-glosario",
+   "to": "plat-roles-y-permisos"
+  },
+  {
+   "from": "plat-roles-y-permisos",
+   "to": "plat-glosario"
+  },
+  {
+   "from": "plat-roles-y-permisos",
+   "to": "plat-arquitectura-general"
+  },
+  {
+   "from": "plat-roles-y-permisos",
+   "to": "data-fixtures-publicables"
+  },
+  {
+   "from": "plat-servicios-e-integraciones",
+   "to": "plat-arquitectura-general"
+  },
+  {
+   "from": "plat-servicios-e-integraciones",
+   "to": "plat-ambientes"
+  },
+  {
+   "from": "plat-servicios-e-integraciones",
+   "to": "plat-roles-y-permisos"
+  },
+  {
+   "from": "proj-aria",
+   "to": "proj-backend-nest"
+  },
+  {
+   "from": "proj-backend-nest",
+   "to": "proj-backend-nest-local"
+  },
+  {
+   "from": "proj-backend-nest",
+   "to": "proj-backend-node"
+  },
+  {
+   "from": "proj-backend-nest",
+   "to": "proj-web-angular"
+  },
+  {
+   "from": "proj-backend-nest",
+   "to": "proj-mobile"
+  },
+  {
+   "from": "proj-backend-nest",
+   "to": "proj-monato"
+  },
+  {
+   "from": "proj-backend-nest-local",
+   "to": "proj-backend-nest"
+  },
+  {
+   "from": "proj-backend-nest-local",
+   "to": "proj-backend-node"
+  },
+  {
+   "from": "proj-backend-nest-local",
+   "to": "proj-monato"
+  },
+  {
+   "from": "proj-backend-node",
+   "to": "proj-backend-nest"
+  },
+  {
+   "from": "proj-backend-node",
+   "to": "proj-web-angular"
+  },
+  {
+   "from": "proj-backend-node",
+   "to": "proj-legacy-php-mithril"
+  },
+  {
+   "from": "proj-backend-node",
+   "to": "proj-backend-nest-local"
+  },
+  {
+   "from": "proj-crm",
+   "to": "proj-monato"
+  },
+  {
+   "from": "proj-crm",
+   "to": "proj-marketing-seo"
+  },
+  {
+   "from": "proj-crm",
+   "to": "proj-backend-nest"
+  },
+  {
+   "from": "proj-legacy-php-mithril",
+   "to": "proj-web-angular"
+  },
+  {
+   "from": "proj-legacy-php-mithril",
+   "to": "proj-backend-node"
+  },
+  {
+   "from": "proj-legacy-php-mithril",
+   "to": "proj-crm"
+  },
+  {
+   "from": "proj-marketing-seo",
+   "to": "epic-agsvk-5154-marketing-northstar"
+  },
+  {
+   "from": "proj-marketing-seo",
+   "to": "proj-crm"
+  },
+  {
+   "from": "proj-marketing-seo",
+   "to": "proj-web-angular"
+  },
+  {
+   "from": "proj-mobile",
+   "to": "proj-mobile-emulador-y-builds"
+  },
+  {
+   "from": "proj-mobile",
+   "to": "proj-backend-nest"
+  },
+  {
+   "from": "proj-mobile",
+   "to": "proj-backend-node"
+  },
+  {
+   "from": "proj-mobile-emulador-y-builds",
+   "to": "proj-mobile"
+  },
+  {
+   "from": "proj-monato",
+   "to": "proj-backend-nest"
+  },
+  {
+   "from": "proj-monato",
+   "to": "proj-backend-nest-local"
+  },
+  {
+   "from": "proj-monato",
+   "to": "proj-crm"
+  },
+  {
+   "from": "proj-web-angular",
+   "to": "proj-backend-nest"
+  },
+  {
+   "from": "proj-web-angular",
+   "to": "proj-backend-node"
+  },
+  {
+   "from": "proj-web-angular",
+   "to": "proj-legacy-php-mithril"
+  },
+  {
+   "from": "proj-web-angular",
+   "to": "proj-web-angular-herramientas-navegador"
+  },
+  {
+   "from": "proj-web-angular-herramientas-navegador",
+   "to": "proj-web-angular"
+  },
+  {
+   "from": "dom-accesos",
+   "to": "dom-accesos-nexpass"
+  },
+  {
+   "from": "dom-accesos",
+   "to": "dom-residentes"
+  },
+  {
+   "from": "dom-accesos",
+   "to": "dom-asistente-aria"
+  },
+  {
+   "from": "dom-accesos",
+   "to": "epic-agsvk-5628-aria-accesos"
+  },
+  {
+   "from": "dom-accesos",
+   "to": "epic-agsvk-5657-nexpass"
+  },
+  {
+   "from": "dom-accesos-nexpass",
+   "to": "dom-accesos"
+  },
+  {
+   "from": "dom-accesos-nexpass",
+   "to": "epic-agsvk-5657-nexpass"
+  },
+  {
+   "from": "dom-asistente-aria",
+   "to": "dom-accesos"
+  },
+  {
+   "from": "dom-asistente-aria",
+   "to": "dom-residentes"
+  },
+  {
+   "from": "dom-condominios-estatus",
+   "to": "dom-residentes"
+  },
+  {
+   "from": "dom-control-egresos",
+   "to": "dom-cuentas-por-pagar"
+  },
+  {
+   "from": "dom-control-egresos",
+   "to": "dom-control-egresos-impresos"
+  },
+  {
+   "from": "dom-control-egresos",
+   "to": "dom-control-egresos-importacion"
+  },
+  {
+   "from": "dom-control-egresos",
+   "to": "dom-control-ingresos"
+  },
+  {
+   "from": "dom-control-egresos",
+   "to": "epic-agsvk-4458-control-egresos"
+  },
+  {
+   "from": "dom-control-egresos-importacion",
+   "to": "dom-control-egresos"
+  },
+  {
+   "from": "dom-control-egresos-importacion",
+   "to": "dom-cuentas-por-pagar"
+  },
+  {
+   "from": "dom-control-egresos-importacion",
+   "to": "dom-pagos"
+  },
+  {
+   "from": "dom-control-egresos-importacion",
+   "to": "epic-agsvk-4493-importaciones"
+  },
+  {
+   "from": "dom-control-egresos-impresos",
+   "to": "dom-control-egresos"
+  },
+  {
+   "from": "dom-control-egresos-impresos",
+   "to": "dom-cuentas-por-pagar"
+  },
+  {
+   "from": "dom-control-ingresos",
+   "to": "dom-pagos"
+  },
+  {
+   "from": "dom-control-ingresos",
+   "to": "dom-control-egresos"
+  },
+  {
+   "from": "dom-control-ingresos",
+   "to": "dom-facturacion-cfdi"
+  },
+  {
+   "from": "dom-cuentas-por-pagar",
+   "to": "dom-control-egresos"
+  },
+  {
+   "from": "dom-cuentas-por-pagar",
+   "to": "dom-control-egresos-impresos"
+  },
+  {
+   "from": "dom-cuentas-por-pagar",
+   "to": "dom-control-egresos-importacion"
+  },
+  {
+   "from": "dom-cuentas-por-pagar",
+   "to": "epic-agsvk-4458-control-egresos"
+  },
+  {
+   "from": "dom-facturacion-cfdi",
+   "to": "dom-control-ingresos"
+  },
+  {
+   "from": "dom-pagos",
+   "to": "dom-control-ingresos"
+  },
+  {
+   "from": "dom-pagos",
+   "to": "dom-pagos-spei-stp-monato"
+  },
+  {
+   "from": "dom-pagos",
+   "to": "dom-control-egresos-importacion"
+  },
+  {
+   "from": "dom-pagos",
+   "to": "epic-agsvk-4494-captura-pagos"
+  },
+  {
+   "from": "dom-pagos",
+   "to": "epic-agsvk-4491-pagos-masivos"
+  },
+  {
+   "from": "dom-pagos-spei-stp-monato",
+   "to": "dom-pagos"
+  },
+  {
+   "from": "dom-pagos-spei-stp-monato",
+   "to": "dom-control-ingresos"
+  },
+  {
+   "from": "dom-pagos-spei-stp-monato",
+   "to": "epic-agsvk-5283-monato"
+  },
+  {
+   "from": "dom-panel-de-control",
+   "to": "dom-tickets-incidencias"
+  },
+  {
+   "from": "dom-panel-de-control",
+   "to": "dom-control-ingresos"
+  },
+  {
+   "from": "dom-panel-de-control",
+   "to": "dom-pagos"
+  },
+  {
+   "from": "dom-prospectos-registro",
+   "to": "epic-agsvk-5531-verificacion-telefono"
+  },
+  {
+   "from": "dom-residentes",
+   "to": "dom-condominios-estatus"
+  },
+  {
+   "from": "dom-residentes",
+   "to": "dom-accesos"
+  },
+  {
+   "from": "dom-residentes",
+   "to": "dom-asistente-aria"
+  },
+  {
+   "from": "dom-supervisor-recorridos",
+   "to": "dom-tickets-incidencias"
+  },
+  {
+   "from": "dom-tickets-incidencias",
+   "to": "dom-supervisor-recorridos"
+  },
+  {
+   "from": "dom-tickets-incidencias",
+   "to": "dom-residentes"
+  },
+  {
+   "from": "dom-tickets-incidencias",
+   "to": "dom-panel-de-control"
+  },
+  {
+   "from": "epic-agsvk-4458-control-egresos",
+   "to": "dom-control-egresos"
+  },
+  {
+   "from": "epic-agsvk-4458-control-egresos",
+   "to": "dom-cuentas-por-pagar"
+  },
+  {
+   "from": "epic-agsvk-4458-control-egresos",
+   "to": "dom-control-egresos-impresos"
+  },
+  {
+   "from": "epic-agsvk-4458-control-egresos",
+   "to": "dom-control-egresos-importacion"
+  },
+  {
+   "from": "epic-agsvk-4458-control-egresos",
+   "to": "epic-agsvk-4493-importaciones"
+  },
+  {
+   "from": "epic-agsvk-4485-directorio",
+   "to": "dom-residentes"
+  },
+  {
+   "from": "epic-agsvk-4491-pagos-masivos",
+   "to": "dom-pagos"
+  },
+  {
+   "from": "epic-agsvk-4493-importaciones",
+   "to": "dom-control-egresos-importacion"
+  },
+  {
+   "from": "epic-agsvk-4493-importaciones",
+   "to": "dom-pagos"
+  },
+  {
+   "from": "epic-agsvk-4493-importaciones",
+   "to": "epic-agsvk-4458-control-egresos"
+  },
+  {
+   "from": "epic-agsvk-4493-importaciones",
+   "to": "epic-agsvk-4494-captura-pagos"
+  },
+  {
+   "from": "epic-agsvk-4494-captura-pagos",
+   "to": "dom-pagos"
+  },
+  {
+   "from": "epic-agsvk-4494-captura-pagos",
+   "to": "dom-control-ingresos"
+  },
+  {
+   "from": "epic-agsvk-4494-captura-pagos",
+   "to": "epic-agsvk-4493-importaciones"
+  },
+  {
+   "from": "epic-agsvk-4607-aria-whatsapp-residentes",
+   "to": "dom-asistente-aria"
+  },
+  {
+   "from": "epic-agsvk-4607-aria-whatsapp-residentes",
+   "to": "epic-agsvk-5628-aria-accesos"
+  },
+  {
+   "from": "epic-agsvk-5154-marketing-northstar",
+   "to": "proj-marketing-seo"
+  },
+  {
+   "from": "epic-agsvk-5154-marketing-northstar",
+   "to": "proj-crm"
+  },
+  {
+   "from": "epic-agsvk-5283-monato",
+   "to": "dom-pagos-spei-stp-monato"
+  },
+  {
+   "from": "epic-agsvk-5283-monato",
+   "to": "dom-pagos"
+  },
+  {
+   "from": "epic-agsvk-5283-monato",
+   "to": "dom-control-ingresos"
+  },
+  {
+   "from": "epic-agsvk-5531-verificacion-telefono",
+   "to": "dom-prospectos-registro"
+  },
+  {
+   "from": "epic-agsvk-5628-aria-accesos",
+   "to": "dom-accesos"
+  },
+  {
+   "from": "epic-agsvk-5628-aria-accesos",
+   "to": "dom-asistente-aria"
+  },
+  {
+   "from": "epic-agsvk-5657-nexpass",
+   "to": "dom-accesos-nexpass"
+  },
+  {
+   "from": "epic-agsvk-5657-nexpass",
+   "to": "dom-accesos"
+  },
+  {
+   "from": "epic-registro-0000-5449",
+   "to": "inbox-historial-0000-5449"
+  },
+  {
+   "from": "epic-registro-5600-9999",
+   "to": "inbox-historial-5600-9999"
+  },
+  {
+   "from": "strat-api",
+   "to": "strat-api-qa-local"
+  },
+  {
+   "from": "strat-api",
+   "to": "strat-api-comparar-endpoints"
+  },
+  {
+   "from": "strat-api",
+   "to": "strat-code-review"
+  },
+  {
+   "from": "strat-api",
+   "to": "strat-playwright-web"
+  },
+  {
+   "from": "strat-api-comparar-endpoints",
+   "to": "strat-api"
+  },
+  {
+   "from": "strat-api-comparar-endpoints",
+   "to": "strat-code-review"
+  },
+  {
+   "from": "strat-api-qa-local",
+   "to": "strat-api"
+  },
+  {
+   "from": "strat-api-qa-local",
+   "to": "strat-playwright-web-tecnicas-navegador"
+  },
+  {
+   "from": "strat-api-qa-local",
+   "to": "strat-mobile"
+  },
+  {
+   "from": "strat-code-review",
+   "to": "strat-api"
+  },
+  {
+   "from": "strat-code-review",
+   "to": "strat-api-comparar-endpoints"
+  },
+  {
+   "from": "strat-code-review",
+   "to": "strat-manual-plan"
+  },
+  {
+   "from": "strat-manual",
+   "to": "strat-manual-plan"
+  },
+  {
+   "from": "strat-manual",
+   "to": "strat-manual-entregables"
+  },
+  {
+   "from": "strat-manual",
+   "to": "strat-playwright-web"
+  },
+  {
+   "from": "strat-manual",
+   "to": "strat-mobile"
+  },
+  {
+   "from": "strat-manual",
+   "to": "strat-api"
+  },
+  {
+   "from": "strat-manual",
+   "to": "strat-code-review"
+  },
+  {
+   "from": "strat-manual-plan",
+   "to": "strat-manual"
+  },
+  {
+   "from": "strat-manual-plan",
+   "to": "strat-code-review"
+  },
+  {
+   "from": "strat-manual-plan",
+   "to": "strat-mobile"
+  },
+  {
+   "from": "strat-manual-entregables",
+   "to": "strat-manual"
+  },
+  {
+   "from": "strat-manual-entregables",
+   "to": "strat-mobile"
+  },
+  {
+   "from": "strat-manual-entregables",
+   "to": "strat-playwright-web-tecnicas-navegador"
+  },
+  {
+   "from": "strat-mobile",
+   "to": "strat-mobile-rama-metro"
+  },
+  {
+   "from": "strat-mobile",
+   "to": "strat-api"
+  },
+  {
+   "from": "strat-mobile",
+   "to": "strat-manual"
+  },
+  {
+   "from": "strat-mobile-rama-metro",
+   "to": "strat-mobile"
+  },
+  {
+   "from": "strat-mobile-rama-metro",
+   "to": "strat-api-qa-local"
+  },
+  {
+   "from": "strat-playwright-web",
+   "to": "strat-playwright-web-framework"
+  },
+  {
+   "from": "strat-playwright-web",
+   "to": "strat-playwright-web-protocolos"
+  },
+  {
+   "from": "strat-playwright-web",
+   "to": "strat-playwright-web-gotchas"
+  },
+  {
+   "from": "strat-playwright-web",
+   "to": "strat-playwright-web-tecnicas-navegador"
+  },
+  {
+   "from": "strat-playwright-web",
+   "to": "strat-playwright-web-guias-usuario"
+  },
+  {
+   "from": "strat-playwright-web",
+   "to": "strat-api"
+  },
+  {
+   "from": "strat-playwright-web",
+   "to": "strat-manual"
+  },
+  {
+   "from": "strat-playwright-web-framework",
+   "to": "strat-playwright-web"
+  },
+  {
+   "from": "strat-playwright-web-framework",
+   "to": "strat-playwright-web-protocolos"
+  },
+  {
+   "from": "strat-playwright-web-framework",
+   "to": "strat-playwright-web-gotchas"
+  },
+  {
+   "from": "strat-playwright-web-gotchas",
+   "to": "strat-playwright-web"
+  },
+  {
+   "from": "strat-playwright-web-gotchas",
+   "to": "strat-playwright-web-framework"
+  },
+  {
+   "from": "strat-playwright-web-gotchas",
+   "to": "strat-playwright-web-guias-usuario"
+  },
+  {
+   "from": "strat-playwright-web-guias-usuario",
+   "to": "strat-playwright-web-framework"
+  },
+  {
+   "from": "strat-playwright-web-guias-usuario",
+   "to": "strat-playwright-web-gotchas"
+  },
+  {
+   "from": "strat-playwright-web-protocolos",
+   "to": "strat-playwright-web-framework"
+  },
+  {
+   "from": "strat-playwright-web-protocolos",
+   "to": "strat-api"
+  },
+  {
+   "from": "strat-playwright-web-tecnicas-navegador",
+   "to": "strat-playwright-web"
+  },
+  {
+   "from": "strat-playwright-web-tecnicas-navegador",
+   "to": "strat-api-qa-local"
+  },
+  {
+   "from": "strat-playwright-web-tecnicas-navegador",
+   "to": "strat-manual"
+  },
+  {
+   "from": "data-entornos-autorizados",
+   "to": "plat-ambientes"
+  },
+  {
+   "from": "data-entornos-autorizados",
+   "to": "data-fixtures-publicables"
+  },
+  {
+   "from": "data-fixtures-publicables",
+   "to": "data-entornos-autorizados"
+  },
+  {
+   "from": "data-fixtures-publicables",
+   "to": "plat-ambientes"
+  },
+  {
+   "from": "data-fixtures-publicables",
+   "to": "plat-roles-y-permisos"
+  },
+  {
+   "from": "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+   "to": "strat-playwright-web"
+  },
+  {
+   "from": "inbox-estrategias-hallazgos-y-mapa-vivook-qa",
+   "to": "strat-playwright-web-framework"
+  },
+  {
+   "from": "inbox-historial-0000-5449",
+   "to": "epic-registro-0000-5449"
+  },
+  {
+   "from": "inbox-historial-5450-5599",
+   "to": "epic-registro-5450-5599"
+  },
+  {
+   "from": "inbox-historial-5600-9999",
+   "to": "epic-registro-5600-9999"
+  },
+  {
+   "from": "inbox-plataforma-automatizacion-web",
+   "to": "plat-servicios-e-integraciones"
+  },
+  {
+   "from": "inbox-plataforma-automatizacion-web",
+   "to": "plat-arquitectura-general"
+  },
+  {
+   "from": "inbox-plataforma-metodo-del-repo-qa",
+   "to": "plat-arquitectura-general"
+  },
+  {
+   "from": "inbox-plataforma-preguntas-abiertas-producto",
+   "to": "plat-arquitectura-general"
+  },
+  {
+   "from": "inbox-plataforma-preguntas-abiertas-producto",
+   "to": "plat-roles-y-permisos"
+  }
+ ]
+}

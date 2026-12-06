@@ -1,0 +1,6 @@
+{
+  "name": "vivook-qa-kb",
+  "version": "1.0.0",
+  "description": "Base de conocimiento de Vivook y skills de QA (revisar-ticket, plan-de-pruebas, consolidar-conocimiento).",
+  "author": { "name": "QA Vivook" }
+}

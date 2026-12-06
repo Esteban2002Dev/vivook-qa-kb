@@ -1,0 +1,6 @@
+#!/bin/sh
+# Hook local opcional (no se instala solo): cp scripts/hooks/pre-commit .git/hooks/pre-commit
+ROOT="$(git rev-parse --show-toplevel)"
+python "$ROOT/scripts/scan_secrets.py" --staged || { echo "pre-commit: posibles secretos; revisa antes de commitear"; exit 1; }
+python "$ROOT/scripts/validate_kb.py" >/dev/null || { echo "pre-commit: validate_kb.py falló; corre python scripts/validate_kb.py"; exit 1; }
+python "$ROOT/scripts/build_manifest.py" --check || exit 1

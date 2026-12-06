@@ -1,0 +1,117 @@
+{
+  "_nota": "Plantilla. Copiar a sources.local.json (no versionado) y poner las rutas reales de esta PC.",
+  "sources": [
+    {
+      "id": "mem-qa-review",
+      "root": "<ruta local de mem-qa-review>",
+      "include": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "mem-qa-review-claude",
+      "root": "<ruta local de mem-qa-review-claude>",
+      "include": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "mem-vivook-qa",
+      "root": "<ruta local de mem-vivook-qa>",
+      "include": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "mem-nest-api",
+      "root": "<ruta local de mem-nest-api>",
+      "include": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "skill-plan-de-pruebas-vivook",
+      "root": "<ruta local de skill-plan-de-pruebas-vivook>",
+      "include": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "skill-revisar-ticket",
+      "root": "<ruta local de skill-revisar-ticket>",
+      "include": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "skill-test-plan",
+      "root": "<ruta local de skill-test-plan>",
+      "include": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "skill-qa-epica-atribucion-marketing",
+      "root": "<ruta local de skill-qa-epica-atribucion-marketing>",
+      "include": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "repo-vivook-qa-docs",
+      "root": "<ruta local de repo-vivook-qa-docs>",
+      "include": [
+        "*.md",
+        "*.yml"
+      ],
+      "exclude": [
+        "node_modules",
+        "test",
+        "scripts",
+        ".git",
+        "playwright-report",
+        "test-results"
+      ]
+    },
+    {
+      "id": "repo-auto-qa-docs",
+      "root": "<ruta local de repo-auto-qa-docs>",
+      "include": [
+        "*.md"
+      ],
+      "exclude": [
+        "node_modules",
+        ".git",
+        "src",
+        "tests",
+        "reports",
+        "playwright-report",
+        "test-results",
+        "data"
+      ]
+    },
+    {
+      "id": "qa-review-text",
+      "root": "<ruta local de qa-review-text>",
+      "include": [
+        "*.md",
+        "*.txt"
+      ],
+      "exclude": [
+        "*.stackdump",
+        "out",
+        "node_modules"
+      ]
+    },
+    {
+      "id": "qa-review-pdf",
+      "root": "<ruta local de qa-review-pdf>",
+      "include": [
+        "*.pdf"
+      ],
+      "exclude": [
+        "evidencia-*"
+      ]
+    }
+  ]
+}
