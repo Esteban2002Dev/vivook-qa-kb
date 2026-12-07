@@ -33,6 +33,8 @@ Lo de abajo salió de planes y resultados de QA y todavía no está en las capas
 
 ### 1.1 Caso de comparación: AGSVK-5447, doble timbrado (Node, Nest y legacy)
 
+> **Promovido el 2026-12-06** a [facturacion-cfdi](../../30-dominios/facturacion-cfdi/README.md) junto con §1.2, contrastado con el código local (`verified-code`). Esta sección queda como historia del caso; el dominio manda.
+
 Qué se sabía el 2026-10-29, ticket por ticket.
 
 **Problema original.** Timbrar dos veces la misma factura generaba un CFDI real adicional ante el SAT y gastaba un timbre del paquete; en test no hay sandbox, así que cualquier timbrado exitoso es real. ‹H · plan 5447 · 2026-10-29›

@@ -169,6 +169,8 @@ def main():
     else:
         req = {"ticketKey": a.ticket, "description": a.description, "affectedRepositories": a.repo,
                "epicKeys": a.epic, "tags": a.tag}
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # consola de Windows en cp1252
     json.dump(resolve(req, a.with_content), sys.stdout, ensure_ascii=False, indent=1)
     print()
 

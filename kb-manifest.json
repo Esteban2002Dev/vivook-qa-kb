@@ -1410,16 +1410,21 @@
    "confidence": "historical",
    "status": "current",
    "sensitivity": "internal",
-   "documented_at": "2026-11-09",
+   "documented_at": "2026-12-06",
+   "verified_at": "2026-12-06",
    "related": [
     "dom-control-ingresos"
    ],
    "source_refs": [
     "mem-qa-review/cfdi-test-sin-sandbox.md",
     "mem-qa-review/cfdi-sin-xml-no-reproducible.md",
-    "skill-plan-de-pruebas-vivook/referencia/dominio.md"
+    "skill-plan-de-pruebas-vivook/referencia/dominio.md",
+    "qa-review-text/AGSVK-5447",
+    "vivook-nest-api@origin/testing/backend 0fad0888 src/cfdis/cfdis.repository.ts, cfdi-timbrado.service.ts",
+    "vivook-angular@origin/master src/app/shared/services/cfdis-invoice.service.ts",
+    "vivook2020-node@origin/master facturacion/Cfdis.js timbrarOne"
    ],
-   "sha256": "2a365ea6c850fe3e7aff65ef0c4239a45f266e24ffa2a817608aef1824e7a72e"
+   "sha256": "19ffc34c2318e1975e7937786e819fe257fd6cf48e7567fe82a2181ae10ff372"
   },
   {
    "path": "30-dominios/pagos/README.md",
@@ -3179,7 +3184,7 @@
     "qa-review-text/resultados-AGSVK-5442-20261103.md",
     "qa-review-text/AGSVK-5154 Marketing Northstar/README.md"
    ],
-   "sha256": "c73d930b5118a0a9e465bc35df16105a51d3962228ca11d7af8858327ec7ac95"
+   "sha256": "b7a8ead7fd8a00f00d2fa86e7d0f0cd11095a60701d1f3e262c7876ef5846007"
   },
   {
    "path": "inbox/pendientes-de-validacion/historial-5450-5599.md",
